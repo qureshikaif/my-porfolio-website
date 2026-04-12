@@ -330,7 +330,7 @@ const SkillsHome = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="text-white">
             Technical Skills
           </span>
         </motion.h1>
@@ -342,10 +342,10 @@ const SkillsHome = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           A comprehensive overview of my technical expertise across{" "}
-          <span className="text-purple-400 font-semibold">frontend</span>,{" "}
-          <span className="text-blue-400 font-semibold">backend</span>,{" "}
-          <span className="text-green-400 font-semibold">mobile</span>, and{" "}
-          <span className="text-pink-400 font-semibold">blockchain</span>{" "}
+          <span className="text-gray-200 font-semibold">frontend</span>,{" "}
+          <span className="text-gray-200 font-semibold">backend</span>,{" "}
+          <span className="text-gray-200 font-semibold">mobile</span>, and{" "}
+          <span className="text-gray-200 font-semibold">blockchain</span>{" "}
           development.
         </motion.p>
 
@@ -381,7 +381,7 @@ const SkillsHome = () => {
                 {/* Main card */}
                 <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-4 hover:border-gray-700 transition-all duration-300 h-full flex flex-col w-full">
                   <h3 className="text-lg font-bold mb-4 text-center flex-shrink-0">
-                    <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                    <span className="text-white">
                       {category.category}
                     </span>
                   </h3>

@@ -191,7 +191,7 @@ export const Header = () => {
           <span className="inline-block">
             Turning{" "}
             <motion.span
-              className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-500 bg-clip-text text-transparent inline-block"
+              className="text-white inline-block"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >
@@ -201,7 +201,7 @@ export const Header = () => {
           </span>
           <br />
           <motion.span
-            className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent inline-block"
+            className="text-white inline-block"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.2 }}
           >
@@ -218,7 +218,7 @@ export const Header = () => {
           <p className="text-base md:text-lg text-gray-300 leading-relaxed">
             Transforming ideas into beautiful digital realities. As a{" "}
             <motion.span
-              className="text-purple-400 font-semibold"
+              className="text-gray-200 font-semibold"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >
@@ -231,7 +231,7 @@ export const Header = () => {
           <p className="text-base md:text-lg text-gray-300 leading-relaxed">
             Whether it&apos;s building{" "}
             <motion.span
-              className="text-cyan-400 font-semibold"
+              className="text-gray-200 font-semibold"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >
@@ -239,7 +239,7 @@ export const Header = () => {
             </motion.span>{" "}
             or architecting{" "}
             <motion.span
-              className="text-pink-400 font-semibold"
+              className="text-gray-200 font-semibold"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >

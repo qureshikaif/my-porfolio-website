@@ -149,7 +149,7 @@ const AboutMeHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-pink-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
+        <span className="text-white">
           More About Me
         </span>
       </motion.h1>
@@ -161,12 +161,12 @@ const AboutMeHome = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         Beyond the code, {`I'm`} a{" "}
-        <span className="text-pink-400 font-semibold">music enthusiast</span>{" "}
+        <span className="text-gray-200 font-semibold">music enthusiast</span>{" "}
         from{" "}
-        <span className="text-green-400 font-semibold">Karachi, Pakistan</span>{" "}
+        <span className="text-gray-200 font-semibold">Karachi, Pakistan</span>{" "}
         who believes that the best solutions come from{" "}
-        <span className="text-cyan-400 font-semibold">creativity</span> and{" "}
-        <span className="text-yellow-400 font-semibold">passion</span>! 🌟
+        <span className="text-gray-200 font-semibold">creativity</span> and{" "}
+        <span className="text-gray-200 font-semibold">passion</span>! 🌟
       </motion.p>
 
       {/* Fun Facts Grid */}
@@ -192,7 +192,7 @@ const AboutMeHome = () => {
                   <fact.icon className="size-8 text-white" />
                 </div>
 
-                <h3 className="text-lg font-bold mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
+                <h3 className="text-lg font-bold mb-3 group-hover:text-white transition-all duration-300">
                   {fact.title}
                 </h3>
 
@@ -214,7 +214,7 @@ const AboutMeHome = () => {
         viewport={{ once: true }}
       >
         <h2 className="text-3xl font-bold mb-4">
-          <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+          <span className="text-white">
             Quick Stats About Me
           </span>
         </h2>
@@ -231,7 +231,7 @@ const AboutMeHome = () => {
           >
             <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
               <div className="text-3xl mb-2">{stat.icon}</div>
-              <div className="text-2xl font-bold text-white mb-1 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-purple-400 group-hover:to-pink-400 transition-all duration-300">
+              <div className="text-2xl font-bold text-white mb-1 group-hover:text-gray-200 transition-all duration-300">
                 {stat.value}
               </div>
               <div className="text-xs text-gray-400 font-medium">

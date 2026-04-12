@@ -11,35 +11,47 @@ gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
   {
-    title: "Cubicus.io",
-    date: "July 2023 - July 2024",
-    position: "Junior Full Stack Developer",
-    image: Cubicus,
+    title: "Zenithflow Tech",
+    date: "February 2026 - Present",
+    position: "Full Stack Developer",
+    image: CodingIcon,
     color: "from-purple-500 to-pink-500",
     points: [
-      "Developed beautiful front-end interfaces using React.js and Next.js.",
-      "Leveraged Next.js for improved SEO performance.",
-      "Built scalable back-end systems using Node.js and Express server.",
-      "Successfully deployed applications on AWS EC2.",
-      "Managed Postgres databases, deploying on various platforms including Neon DB and AWS RDS.",
-      "Worked on blockchain technology, specifically Solidity smart contracts for ERC721 tokens.",
-      "Currently developing a React Native application for both Android and iOS.",
-      "Applied SSL certification on a backend Node server on an EC2 instance using Caddy and nip.io.",
+      "Developing and maintaining full-stack web applications using Next.js ensuring scalable and performant solutions.",
+      "Building RESTful APIs and integrating third-party services to support business logic and streamline internal workflows.",
     ],
   },
   {
-    title: "Freelancing",
-    date: "March 2023 - Present",
-    position: "Freelancer",
+    title: "Bonded",
+    date: "September 2025 - February 2026",
+    position: "Next.js Developer",
     image: CodingIcon,
     color: "from-blue-500 to-cyan-500",
     points: [
-      "Designed and implemented custom themes and layouts for clients using Webflow and WordPress Elementor.",
-      "Ensured responsive design for optimal viewing across multiple devices.",
-      "Utilized Webflow's rich visual interface to create complex animations and interactions.",
-      "Implemented triggers and animations to enhance user experience and engagement.",
-      "Used timed animations to control the sequence and timing of animations.",
-      "Worked with multi-step animations to create complex, layered effects.",
+      "Created Claude code plugins and integrated them with a Next.js dashboard.",
+      "Worked on Mastra AI workflows to develop a website-building automation platform using Next.js and Mastra AI.",
+    ],
+  },
+  {
+    title: "Zenithflow Tech",
+    date: "July 2024 - May 2025",
+    position: "React Native Developer",
+    image: CodingIcon,
+    color: "from-emerald-500 to-teal-500",
+    points: [
+      "Developed and maintained cross-platform mobile applications using React Native / Expo, delivering seamless user experiences on iOS and Android.",
+      "Leveraged EAS Build/Submit for streamlined CI/CD, deploying apps to Google Play Store and Apple App Store.",
+    ],
+  },
+  {
+    title: "Cubicus.io",
+    date: "July 2023 - July 2024",
+    position: "Full Stack Developer",
+    image: Cubicus,
+    color: "from-indigo-500 to-purple-500",
+    points: [
+      "Built a Next.js dashboard with secure backend API integration, implementing SSR for real-time financial data visualization.",
+      "Implemented API rate limiting, JWT authentication, and automated CI/CD pipelines, reducing deployment time by 70%.",
     ],
   },
 ];
@@ -122,7 +134,7 @@ const ExperienceHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-500 bg-clip-text text-transparent">
+        <span className="text-white">
           Experience
         </span>
       </motion.h1>
@@ -152,9 +164,7 @@ const ExperienceHome = () => {
                         whileHover={{ x: 10 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <span
-                          className={`bg-gradient-to-r ${experience.color} bg-clip-text text-transparent`}
-                        >
+                        <span className="text-white">
                           {experience.title}
                         </span>
                       </motion.h2>

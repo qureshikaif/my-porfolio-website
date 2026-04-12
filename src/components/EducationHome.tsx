@@ -121,7 +121,7 @@ const EducationHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+        <span className="text-white">
           Education
         </span>
       </motion.h1>
@@ -173,9 +173,7 @@ const EducationHome = () => {
                         whileHover={{ x: 5 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <span
-                          className={`bg-gradient-to-r ${education.color} bg-clip-text text-transparent`}
-                        >
+                        <span className="text-white">
                           {education.title}
                         </span>
                       </motion.h2>

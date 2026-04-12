@@ -258,7 +258,7 @@ const ProjectsHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+        <span className="text-white">
           Featured Projects
         </span>
       </motion.h1>
@@ -271,7 +271,7 @@ const ProjectsHome = () => {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+        <span className="text-gray-200">
           🌐 Web Applications
         </span>
       </motion.h2>
@@ -305,7 +305,7 @@ const ProjectsHome = () => {
 
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-bold group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-purple-400 group-hover:to-pink-400 transition-all duration-300">
+                    <h3 className="text-lg font-bold group-hover:text-white transition-all duration-300">
                       {project.title}
                     </h3>
                     <ExternalLink className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -363,7 +363,7 @@ const ProjectsHome = () => {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+        <span className="text-gray-200">
           📱 Mobile Applications
         </span>
       </motion.h2>
@@ -397,7 +397,7 @@ const ProjectsHome = () => {
 
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-bold group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-blue-400 group-hover:to-cyan-400 transition-all duration-300">
+                    <h3 className="text-lg font-bold group-hover:text-white transition-all duration-300">
                       {project.title}
                     </h3>
                     <ExternalLink className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

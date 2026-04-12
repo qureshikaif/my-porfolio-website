@@ -198,15 +198,15 @@ const CertificatesHome = () => {
   const getLevelColor = (level: string) => {
     switch (level) {
       case "Foundational":
-        return "text-green-400";
+        return "text-gray-300";
       case "Intermediate":
-        return "text-yellow-400";
+        return "text-gray-300";
       case "Professional":
-        return "text-blue-400";
+        return "text-gray-300";
       case "Advanced":
-        return "text-purple-400";
+        return "text-gray-300";
       case "Expert":
-        return "text-red-400";
+        return "text-gray-300";
       default:
         return "text-gray-400";
     }
@@ -237,7 +237,7 @@ const CertificatesHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
+        <span className="text-white">
           Certifications & Achievements
         </span>
       </motion.h1>
@@ -322,7 +322,7 @@ const CertificatesHome = () => {
 
                 {/* Title and Issuer */}
                 <div className="mb-4">
-                  <h3 className="text-lg font-bold mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
+                  <h3 className="text-lg font-bold mb-2 group-hover:text-white transition-all duration-300">
                     {certificate.title}
                   </h3>
                   <p className="text-gray-400 text-sm font-medium">

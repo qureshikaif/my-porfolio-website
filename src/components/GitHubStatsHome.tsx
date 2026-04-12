@@ -209,7 +209,7 @@ const GitHubStatsHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+        <span className="text-white">
           GitHub Portfolio
         </span>
       </motion.h1>
@@ -221,10 +221,10 @@ const GitHubStatsHome = () => {
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         Showcasing my open-source contributions and coding journey on{" "}
-        <span className="text-green-400 font-semibold">GitHub</span>. Each
+        <span className="text-gray-200 font-semibold">GitHub</span>. Each
         repository tells a story of{" "}
-        <span className="text-blue-400 font-semibold">innovation</span> and{" "}
-        <span className="text-purple-400 font-semibold">
+        <span className="text-gray-200 font-semibold">innovation</span> and{" "}
+        <span className="text-gray-200 font-semibold">
           continuous learning
         </span>
         .
@@ -284,7 +284,7 @@ const GitHubStatsHome = () => {
         viewport={{ once: true }}
       >
         <h2 className="text-3xl font-bold mb-4">
-          <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+          <span className="text-white">
             Featured Repositories
           </span>
         </h2>
@@ -318,7 +318,7 @@ const GitHubStatsHome = () => {
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-white transition-all duration-300">
                   {repo.name}
                 </h3>
 
@@ -349,7 +349,7 @@ const GitHubStatsHome = () => {
         viewport={{ once: true }}
       >
         <h2 className="text-3xl font-bold mb-8">
-          <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+          <span className="text-white">
             Language Distribution
           </span>
         </h2>

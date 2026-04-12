@@ -434,9 +434,7 @@ const Project = () => {
                   </span>
                 </div>
                 <h1 className="text-4xl lg:text-6xl font-bold mb-6">
-                  <span
-                    className={`bg-gradient-to-r ${projectData.color} bg-clip-text text-transparent`}
-                  >
+                  <span className="text-white">
                     {projectData.title}
                   </span>
                 </h1>
@@ -532,9 +530,7 @@ const Project = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold mb-4">
-              <span
-                className={`bg-gradient-to-r ${projectData.color} bg-clip-text text-transparent`}
-              >
+              <span className="text-white">
                 Technology Stack
               </span>
             </h2>
@@ -574,9 +570,7 @@ const Project = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold mb-4">
-              <span
-                className={`bg-gradient-to-r ${projectData.color} bg-clip-text text-transparent`}
-              >
+              <span className="text-white">
                 Key Features
               </span>
             </h2>
@@ -618,9 +612,7 @@ const Project = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold mb-4">
-              <span
-                className={`bg-gradient-to-r ${projectData.color} bg-clip-text text-transparent`}
-              >
+              <span className="text-white">
                 Challenges & Solutions
               </span>
             </h2>
@@ -661,9 +653,7 @@ const Project = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold mb-6">
-              <span
-                className={`bg-gradient-to-r ${projectData.color} bg-clip-text text-transparent`}
-              >
+              <span className="text-white">
                 Interested in this project?
               </span>
             </h2>

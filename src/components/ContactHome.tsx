@@ -273,7 +273,7 @@ const ContactHome = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
+        <span className="text-white">
           {`Let's`} Connect
         </span>
         <motion.span
@@ -293,10 +293,10 @@ const ContactHome = () => {
       >
         Ready to collaborate on something amazing? {`I'm`} just a message away!
         Whether {`it's`} a{" "}
-        <span className="text-purple-400 font-semibold">new project</span>,{" "}
-        <span className="text-pink-400 font-semibold">freelance work</span>, or
+        <span className="text-gray-200 font-semibold">new project</span>,{" "}
+        <span className="text-gray-200 font-semibold">freelance work</span>, or
         just a{" "}
-        <span className="text-cyan-400 font-semibold">friendly chat</span> about
+        <span className="text-gray-200 font-semibold">friendly chat</span> about
         tech.
       </motion.p>
 
@@ -343,7 +343,7 @@ const ContactHome = () => {
                   }`} />
                 </div>
 
-                <h3 className="text-xl font-bold mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
+                <h3 className="text-xl font-bold mb-2 group-hover:text-white transition-all duration-300">
                   {method.name}
                 </h3>
 
@@ -374,7 +374,7 @@ const ContactHome = () => {
         viewport={{ once: true }}
       >
         <h2 className="text-3xl font-bold mb-8">
-          <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+          <span className="text-white">
             Get in Touch
           </span>
         </h2>
@@ -443,7 +443,7 @@ const ContactHome = () => {
           </motion.div>
 
           <h2 className="text-2xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+            <span className="text-white">
               Ready to Build Something Amazing?
             </span>
           </h2>
