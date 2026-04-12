@@ -1,11 +1,7 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award, Calendar, ExternalLink, Verified } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const certificates = [
   {
@@ -112,88 +108,12 @@ const categories = [
 
 const CertificatesHome = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const [selectedCategory, setSelectedCategory] = React.useState("All");
 
   const filteredCertificates =
     selectedCategory === "All"
       ? certificates
       : certificates.filter((cert) => cert.category === selectedCategory);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.fromTo(
-        titleRef.current,
-        {
-          y: 100,
-          opacity: 0,
-          scale: 0.8,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate certificate cards
-      gsap.fromTo(
-        ".certificate-card",
-        {
-          y: 50,
-          opacity: 0,
-          scale: 0.9,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: ".certificates-grid",
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate filter buttons
-      gsap.fromTo(
-        ".filter-button",
-        {
-          scale: 0,
-          opacity: 0,
-        },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.5,
-          ease: "back.out(1.7)",
-          stagger: 0.05,
-          scrollTrigger: {
-            trigger: ".filter-section",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const getLevelColor = (level: string) => {
     switch (level) {
@@ -231,11 +151,7 @@ const CertificatesHome = () => {
       className="bg-[#0e191e] py-20 px-8 lg:px-24 text-white overflow-hidden relative"
     >
       <motion.h1
-        ref={titleRef}
         className="lg:text-6xl text-3xl font-extrabold text-center mb-16"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
       >
         <span className="text-white">
           Certifications & Achievements
@@ -244,7 +160,7 @@ const CertificatesHome = () => {
 
       {/* Category Filters */}
       <div className="filter-section flex flex-wrap justify-center gap-4 mb-12">
-        {categories.map((category, index) => (
+        {categories.map((category) => (
           <motion.button
             key={category.name}
             className={`filter-button px-6 py-3 rounded-full border transition-all duration-300 ${
@@ -270,9 +186,6 @@ const CertificatesHome = () => {
             whileHover={{ scale: 1.02, y: -5 }}
             transition={{ duration: 0.3 }}
             layout
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
           >
             <div className="relative">
               {/* Gradient background */}

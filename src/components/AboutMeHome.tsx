@@ -1,11 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Music, Coffee, Heart, MapPin, Zap, Brain, Rocket } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const funFacts = [
   {
@@ -50,92 +46,6 @@ const personalStats = [
 
 const AboutMeHome = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.fromTo(
-        titleRef.current,
-        {
-          y: 100,
-          opacity: 0,
-          scale: 0.8,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate fun fact cards
-      gsap.fromTo(
-        ".fun-fact-card",
-        {
-          y: 50,
-          opacity: 0,
-          scale: 0.9,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: 0.2,
-          scrollTrigger: {
-            trigger: ".fun-facts-grid",
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate stats
-      gsap.fromTo(
-        ".stat-item",
-        {
-          scale: 0,
-          opacity: 0,
-        },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.6,
-          ease: "back.out(1.7)",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: ".stats-grid",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Floating animation for icons
-      gsap.to(".floating-icon", {
-        y: -10,
-        duration: 2,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1,
-        stagger: 0.3,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div
@@ -143,11 +53,7 @@ const AboutMeHome = () => {
       className="bg-[#0e191e] py-20 px-8 lg:px-24 text-white overflow-hidden relative"
     >
       <motion.h1
-        ref={titleRef}
         className="lg:text-6xl text-3xl font-extrabold text-center mb-8"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
       >
         <span className="text-white">
           More About Me
@@ -156,9 +62,6 @@ const AboutMeHome = () => {
 
       <motion.p
         className="text-xl text-gray-300 text-center max-w-3xl mx-auto mb-16 leading-relaxed"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
       >
         Beyond the code, {`I'm`} a{" "}
         <span className="text-gray-200 font-semibold">music enthusiast</span>{" "}
@@ -208,10 +111,6 @@ const AboutMeHome = () => {
       {/* Personal Stats */}
       <motion.div
         className="text-center mb-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
       >
         <h2 className="text-3xl font-bold mb-4">
           <span className="text-white">
@@ -245,10 +144,6 @@ const AboutMeHome = () => {
       {/* Location & Contact Info */}
       <motion.div
         className="mt-16 text-center"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
       >
         <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-300">
           <motion.div

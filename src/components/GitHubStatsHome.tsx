@@ -1,11 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Github, Star, GitFork, Users } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const repositories = [
   {
@@ -79,115 +75,6 @@ const languageStats = [
 
 const GitHubStatsHome = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.fromTo(
-        titleRef.current,
-        {
-          y: 100,
-          opacity: 0,
-          scale: 0.8,
-          rotation: 5,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 1.2,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate GitHub stats
-      gsap.fromTo(
-        ".github-stat",
-        {
-          scale: 0,
-          opacity: 0,
-        },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.8,
-          ease: "back.out(1.7)",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: ".github-stats",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate repository cards
-      gsap.fromTo(
-        ".repo-card",
-        {
-          y: 80,
-          opacity: 0,
-          scale: 0.9,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ".repositories-grid",
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate language stats containers
-      gsap.fromTo(
-        ".language-item",
-        {
-          x: -50,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ".language-stats",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Floating animation for GitHub logo
-      gsap.to(".github-logo", {
-        y: -10,
-        duration: 2,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div
@@ -203,11 +90,7 @@ const GitHubStatsHome = () => {
 
       {/* Title */}
       <motion.h1
-        ref={titleRef}
         className="lg:text-6xl text-4xl font-extrabold text-center mb-8 relative"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
       >
         <span className="text-white">
           GitHub Portfolio
@@ -216,9 +99,6 @@ const GitHubStatsHome = () => {
 
       <motion.p
         className="text-xl text-gray-300 text-center max-w-4xl mx-auto mb-16 leading-relaxed"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
       >
         Showcasing my open-source contributions and coding journey on{" "}
         <span className="text-gray-200 font-semibold">GitHub</span>. Each
@@ -276,13 +156,7 @@ const GitHubStatsHome = () => {
       </div>
 
       {/* Featured Repositories */}
-      <motion.div
-        className="text-center mb-12"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
+      <motion.div className="text-center mb-12">
         <h2 className="text-3xl font-bold mb-4">
           <span className="text-white">
             Featured Repositories
@@ -341,13 +215,7 @@ const GitHubStatsHome = () => {
       </div>
 
       {/* Language Statistics */}
-      <motion.div
-        className="language-stats text-center max-w-4xl mx-auto"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+      <motion.div className="language-stats text-center max-w-4xl mx-auto">
         <h2 className="text-3xl font-bold mb-8">
           <span className="text-white">
             Language Distribution
@@ -359,10 +227,6 @@ const GitHubStatsHome = () => {
             <motion.div
               key={index}
               className="language-item flex items-center gap-4"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
             >
               <div className="w-24 text-right font-medium text-gray-300">
                 {lang.name}
@@ -371,14 +235,7 @@ const GitHubStatsHome = () => {
                 <div className="h-6 bg-gray-800/60 rounded-full overflow-hidden backdrop-blur-sm border border-gray-700/50">
                   <motion.div
                     className={`h-full bg-gradient-to-r ${lang.color} rounded-full relative overflow-hidden`}
-                    initial={{ width: 0, opacity: 0 }}
-                    whileInView={{ width: `${lang.percentage}%`, opacity: 1 }}
-                    transition={{
-                      duration: 1.8,
-                      delay: index * 0.15,
-                      ease: [0.25, 0.46, 0.45, 0.94], // Custom smooth easing
-                    }}
-                    viewport={{ once: true }}
+                    style={{ width: `${lang.percentage}%`, opacity: 1 }}
                   >
                     {/* Animated shimmer effect */}
                     <motion.div
@@ -401,26 +258,10 @@ const GitHubStatsHome = () => {
                 {/* Progress indicator line */}
                 <motion.div
                   className="absolute top-1/2 transform -translate-y-1/2 w-1 h-8 bg-white/60 rounded-full"
-                  initial={{ left: 0, opacity: 0 }}
-                  whileInView={{ left: `${lang.percentage}%`, opacity: 1 }}
-                  transition={{
-                    duration: 1.8,
-                    delay: index * 0.15 + 0.2,
-                    ease: [0.25, 0.46, 0.45, 0.94],
-                  }}
-                  viewport={{ once: true }}
+                  style={{ left: `${lang.percentage}%`, opacity: 1 }}
                 />
               </div>
-              <motion.div
-                className="w-12 text-left font-bold text-white"
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.15 + 1.5,
-                }}
-                viewport={{ once: true }}
-              >
+              <motion.div className="w-12 text-left font-bold text-white">
                 {lang.percentage}%
               </motion.div>
             </motion.div>
@@ -429,13 +270,7 @@ const GitHubStatsHome = () => {
       </motion.div>
 
       {/* Call to Action */}
-      <motion.div
-        className="text-center mt-16 relative z-10"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+      <motion.div className="text-center mt-16 relative z-10">
         <motion.a
           href="https://github.com/qureshikaif"
           target="_blank"
@@ -447,9 +282,6 @@ const GitHubStatsHome = () => {
             boxShadow: "0 25px 50px -12px rgba(34, 197, 94, 0.4)",
           }}
           whileTap={{ scale: 0.95 }}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
         >
           {/* Glow effect */}
           <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300" />
@@ -491,9 +323,6 @@ const GitHubStatsHome = () => {
 
         <motion.p
           className="text-gray-400 text-sm mt-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
         >
           🚀 Explore my repositories, contributions, and coding journey
         </motion.p>

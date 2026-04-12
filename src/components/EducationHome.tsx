@@ -1,14 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BUKC from "@/../public/bukc.png";
 import Educators from "@/../public/educators.png";
 import Fazaia from "@/../public/fazaia.png";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const educations = [
   {
@@ -54,60 +50,6 @@ const educations = [
 
 const EducationHome = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.fromTo(
-        titleRef.current,
-        {
-          y: 100,
-          opacity: 0,
-          scale: 0.8,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate education cards
-      gsap.fromTo(
-        ".education-card",
-        {
-          x: 100,
-          opacity: 0,
-          rotateY: 15,
-        },
-        {
-          x: 0,
-          opacity: 1,
-          rotateY: 0,
-          duration: 1.2,
-          ease: "power3.out",
-          stagger: 0.3,
-          scrollTrigger: {
-            trigger: ".education-container",
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div
@@ -115,11 +57,7 @@ const EducationHome = () => {
       className="bg-[#0e191e] py-20 px-8 lg:px-24 text-white overflow-hidden"
     >
       <motion.h1
-        ref={titleRef}
         className="lg:text-6xl text-3xl font-extrabold text-center mb-16"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
       >
         <span className="text-white">
           Education
@@ -186,29 +124,11 @@ const EducationHome = () => {
                         {education.date}
                       </p>
 
-                      {/* Points with stagger animation */}
-                      <motion.ul
-                        className="space-y-3 text-gray-300 mt-6"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        variants={{
-                          hidden: {},
-                          visible: {
-                            transition: {
-                              staggerChildren: 0.1,
-                            },
-                          },
-                        }}
-                      >
+                      <motion.ul className="space-y-3 text-gray-300 mt-6">
                         {education.points.map((point, pointIndex) => (
                           <motion.li
                             key={pointIndex}
                             className="flex items-start gap-3 group/item"
-                            variants={{
-                              hidden: { opacity: 0, x: -20 },
-                              visible: { opacity: 1, x: 0 },
-                            }}
                           >
                             <div
                               className={`w-2 h-2 rounded-full bg-gradient-to-r ${education.color} mt-2 flex-shrink-0 group-hover/item:scale-125 transition-transform duration-200`}

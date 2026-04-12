@@ -1,11 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const skillsData = [
   {
@@ -110,125 +106,9 @@ const skillsData = [
 
 const SkillsHome = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const [scrollStates, setScrollStates] = useState<{
     [key: number]: { canScroll: boolean; isAtBottom: boolean };
   }>({});
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate title with enhanced effects
-      gsap.fromTo(
-        titleRef.current,
-        {
-          y: 100,
-          opacity: 0,
-          scale: 0.8,
-          rotation: -10,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 1.2,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate skill categories
-      gsap.fromTo(
-        ".skill-category",
-        {
-          opacity: 0,
-          scale: 0.95,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ".skills-container",
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate individual skills (simplified to avoid scroll conflicts)
-      gsap.fromTo(
-        ".skill-item",
-        {
-          opacity: 0,
-        },
-        {
-          opacity: 1,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.05,
-          scrollTrigger: {
-            trigger: ".skills-container",
-            start: "top 60%",
-            end: "bottom 40%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate floating skill badges
-      gsap.fromTo(
-        ".floating-badge",
-        {
-          y: 30,
-          opacity: 0,
-          scale: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "back.out(1.7)",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: ".floating-badges",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Continuous floating animation
-      gsap.to(".floating-badge", {
-        y: -15,
-        duration: 3,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1,
-        stagger: 0.2,
-      });
-
-      // Spinning border animation
-      gsap.to(".spin-border", {
-        rotation: 360,
-        duration: 4,
-        ease: "none",
-        repeat: -1,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   // Check if content is scrollable and update state
   const checkScrollability = (element: HTMLElement, cardIndex: number) => {
@@ -324,11 +204,7 @@ const SkillsHome = () => {
 
         {/* Title with enhanced animations */}
         <motion.h1
-          ref={titleRef}
           className="lg:text-5xl text-3xl font-extrabold text-center mb-6 relative"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
         >
           <span className="text-white">
             Technical Skills
@@ -337,9 +213,6 @@ const SkillsHome = () => {
 
         <motion.p
           className="text-lg text-gray-300 text-center max-w-4xl mx-auto mb-12 leading-relaxed"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
         >
           A comprehensive overview of my technical expertise across{" "}
           <span className="text-gray-200 font-semibold">frontend</span>,{" "}
@@ -423,13 +296,7 @@ const SkillsHome = () => {
                             <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
                               <motion.div
                                 className={`h-full bg-gradient-to-r ${skill.color} rounded-full relative`}
-                                initial={{ width: 0 }}
-                                whileInView={{ width: `${skill.level}%` }}
-                                transition={{
-                                  duration: 1,
-                                  delay: skillIndex * 0.1,
-                                }}
-                                viewport={{ once: true }}
+                                style={{ width: `${skill.level}%` }}
                               >
                                 <div className="absolute inset-0 bg-white/20 animate-pulse" />
                               </motion.div>
@@ -513,10 +380,6 @@ const SkillsHome = () => {
         {/* Stats Section */}
         <motion.div
           className="mt-16 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
         >
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-300">
             <motion.div

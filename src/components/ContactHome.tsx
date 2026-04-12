@@ -1,8 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Github,
   Linkedin,
@@ -12,8 +10,6 @@ import {
   MessageSquare,
   Heart,
 } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const contactMethods = [
   {
@@ -71,163 +67,11 @@ const floatingEmojis = [
 
 const ContactHome = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-  const cardAnimations = useRef<gsap.core.Tween[]>([]);
-
-  useEffect(() => {
-    const animations: gsap.core.Tween[] = [];
-    
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.fromTo(
-        titleRef.current,
-        {
-          y: 100,
-          opacity: 0,
-          scale: 0.8,
-          rotation: -5,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 1.2,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate contact cards
-      gsap.fromTo(
-        ".contact-card",
-        {
-          y: 80,
-          opacity: 0,
-          scale: 0.9,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.15,
-          scrollTrigger: {
-            trigger: ".contact-grid",
-            start: "top 70%",
-            end: "bottom 30%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate contact info
-      gsap.fromTo(
-        ".contact-info",
-        {
-          x: -50,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: ".contact-details",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Animate floating emojis
-      gsap.fromTo(
-        ".floating-emoji",
-        {
-          y: 50,
-          opacity: 0,
-          scale: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "back.out(1.7)",
-          stagger: 0.2,
-          scrollTrigger: {
-            trigger: ".floating-emojis",
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Continuous floating animation
-      gsap.to(".floating-emoji", {
-        y: -20,
-        duration: 3,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1,
-        stagger: 0.3,
-      });
-
-      // Individual pulsing animations for contact cards
-      contactMethods.forEach((_, index) => {
-        const cardElement = `.contact-card-${index}`;
-        const animation = gsap.to(cardElement, {
-          scale: 1.02,
-          duration: 2,
-          ease: "power2.inOut",
-          yoyo: true,
-          repeat: -1,
-          delay: index * 0.5,
-        });
-        animations[index] = animation;
-        cardAnimations.current[index] = animation;
-      });
-    }, sectionRef);
-
-    return () => {
-      ctx.revert();
-      // Clean up card animations using local variable
-      animations.forEach(animation => {
-        if (animation) animation.kill();
-      });
-    };
-  }, []);
 
   // Handle card hover events
   const handleCardHover = (index: number, isHovered: boolean) => {
     setHoveredCard(isHovered ? index : null);
-    
-    const animation = cardAnimations.current[index];
-    if (animation) {
-      if (isHovered) {
-        // Pause the automatic animation and return to scale 1
-        animation.pause();
-        gsap.to(`.contact-card-${index}`, {
-          scale: 1,
-          duration: 0.3,
-          ease: "power2.out"
-        });
-      } else {
-        // Resume the automatic animation
-        animation.resume();
-      }
-    }
   };
 
   return (
@@ -267,11 +111,7 @@ const ContactHome = () => {
 
       {/* Title */}
       <motion.h1
-        ref={titleRef}
         className="lg:text-6xl text-4xl font-extrabold text-center mb-8 relative"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
       >
         <span className="text-white">
           {`Let's`} Connect
@@ -287,9 +127,6 @@ const ContactHome = () => {
 
       <motion.p
         className="text-xl text-gray-300 text-center max-w-4xl mx-auto mb-16 leading-relaxed"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
       >
         Ready to collaborate on something amazing? {`I'm`} just a message away!
         Whether {`it's`} a{" "}
@@ -366,13 +203,7 @@ const ContactHome = () => {
       </div>
 
       {/* Contact Details */}
-      <motion.div
-        className="contact-details text-center max-w-4xl mx-auto mb-16"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+      <motion.div className="contact-details text-center max-w-4xl mx-auto mb-16">
         <h2 className="text-3xl font-bold mb-8">
           <span className="text-white">
             Get in Touch
@@ -426,13 +257,7 @@ const ContactHome = () => {
       </motion.div>
 
       {/* Call to Action */}
-      <motion.div
-        className="text-center"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+      <motion.div className="text-center">
         <div className="bg-gradient-to-r from-purple-900/20 to-pink-900/20 backdrop-blur-sm rounded-2xl p-8 border border-gray-800 max-w-3xl mx-auto">
           <motion.div
             className="text-4xl mb-4"
