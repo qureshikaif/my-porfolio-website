@@ -41,7 +41,7 @@ const personalStats = [
   { label: "Technologies Mastered", value: "15+", icon: "⚡" },
   { label: "Coffee Cups Daily", value: "4", icon: "☕" },
   { label: "Music Hours/Day", value: "8+", icon: "🎵" },
-  { label: "GitHub Commits", value: "500+", icon: "📊" },
+  { label: "GitHub Commits", value: "200+", icon: "📊" },
 ];
 
 const AboutMeHome = () => {

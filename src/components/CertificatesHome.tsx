@@ -1,96 +1,66 @@
 "use client";
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
-import { Award, Calendar, ExternalLink, Verified } from "lucide-react";
+import { Award, Calendar, Verified } from "lucide-react";
 
 const certificates = [
   {
-    id: "aws-cloud-practitioner",
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
+    id: "google-project-management",
+    title: "Google Project Management Certificate",
+    issuer: "Coursera",
     issueDate: "March 2024",
-    credentialId: "AWS-CCP-2024-001",
-    category: "Cloud Computing",
-    color: "from-orange-500 to-yellow-500",
-    level: "Foundational",
-    skills: ["Cloud Computing", "AWS Services", "Security", "Pricing"],
+    credentialId: "GOOGLE-PM-2024-001",
+    category: "Project Management",
+    color: "from-yellow-500 to-red-500",
+    level: "Professional",
+    skills: ["Project Management", "Agile", "Scrum", "Stakeholder Management"],
     description:
-      "Validates overall understanding of the AWS Cloud and basic understanding of AWS services.",
+      "Comprehensive program covering project planning, execution, Agile methodologies, and effective team leadership.",
     verified: true,
     link: "#",
   },
   {
-    id: "react-advanced",
-    title: "Advanced React Development",
-    issuer: "Meta (Facebook)",
+    id: "mlh-web-designing",
+    title: "Web Designing",
+    issuer: "Malaysian Learning Hub (MLH)",
     issueDate: "January 2024",
-    credentialId: "META-REACT-2024-007",
+    credentialId: "MLH-WEB-2024-007",
     category: "Frontend Development",
     color: "from-blue-500 to-cyan-500",
-    level: "Advanced",
-    skills: ["React", "Hooks", "Context API", "Performance Optimization"],
-    description:
-      "Advanced concepts in React including hooks, context, performance optimization, and testing.",
-    verified: true,
-    link: "#",
-  },
-  {
-    id: "nodejs-certification",
-    title: "Node.js Application Development",
-    issuer: "OpenJS Foundation",
-    issueDate: "November 2023",
-    credentialId: "NODEJS-DEV-2023-156",
-    category: "Backend Development",
-    color: "from-green-500 to-emerald-500",
-    level: "Professional",
-    skills: ["Node.js", "Express", "REST APIs", "Database Integration"],
-    description:
-      "Comprehensive certification covering Node.js development, API creation, and database integration.",
-    verified: true,
-    link: "#",
-  },
-  {
-    id: "blockchain-fundamentals",
-    title: "Blockchain Fundamentals",
-    issuer: "Ethereum Foundation",
-    issueDate: "September 2023",
-    credentialId: "ETH-FUND-2023-089",
-    category: "Blockchain",
-    color: "from-purple-500 to-pink-500",
     level: "Intermediate",
-    skills: ["Blockchain", "Smart Contracts", "Solidity", "Web3"],
+    skills: ["HTML", "CSS", "Responsive Design", "UI Fundamentals"],
     description:
-      "Understanding of blockchain technology, smart contracts, and decentralized application development.",
+      "Hands-on program covering web design principles, responsive layouts, and modern UI practices.",
     verified: true,
     link: "#",
   },
   {
-    id: "react-native-mobile",
-    title: "React Native Mobile Development",
-    issuer: "Expo",
-    issueDate: "July 2023",
-    credentialId: "EXPO-RN-2023-234",
-    category: "Mobile Development",
-    color: "from-indigo-500 to-purple-500",
-    level: "Professional",
-    skills: ["React Native", "Mobile UI", "Navigation", "Native APIs"],
-    description:
-      "Cross-platform mobile development using React Native and Expo framework.",
-    verified: true,
-    link: "#",
-  },
-  {
-    id: "typescript-expert",
-    title: "TypeScript Expert Certification",
-    issuer: "Microsoft",
-    issueDate: "May 2023",
-    credentialId: "MS-TS-2023-445",
-    category: "Programming Languages",
+    id: "meta-frontend-web-development",
+    title: "Meta Front-End Developer Certificate",
+    issuer: "Coursera",
+    issueDate: "November 2023",
+    credentialId: "META-FED-2023-156",
+    category: "Frontend Development",
     color: "from-blue-600 to-indigo-600",
-    level: "Expert",
-    skills: ["TypeScript", "Type System", "Generic Types", "Advanced Patterns"],
+    level: "Professional",
+    skills: ["React", "JavaScript", "HTML", "CSS", "UX Principles"],
     description:
-      "Advanced TypeScript concepts including complex type definitions and design patterns.",
+      "Professional certificate covering modern front-end development with React, JavaScript, and responsive design.",
+    verified: true,
+    link: "#",
+  },
+  {
+    id: "sololearn-html-css-js",
+    title: "HTML, CSS & JavaScript",
+    issuer: "SoloLearn",
+    issueDate: "September 2023",
+    credentialId: "SOLO-WEB-2023-089",
+    category: "Frontend Development",
+    color: "from-orange-500 to-pink-500",
+    level: "Foundational",
+    skills: ["HTML", "CSS", "JavaScript", "DOM"],
+    description:
+      "Foundational web development certification covering HTML, CSS, and JavaScript essentials.",
     verified: true,
     link: "#",
   },
@@ -98,12 +68,8 @@ const certificates = [
 
 const categories = [
   { name: "All", color: "from-gray-500 to-gray-700" },
-  { name: "Cloud Computing", color: "from-orange-500 to-yellow-500" },
+  { name: "Project Management", color: "from-yellow-500 to-red-500" },
   { name: "Frontend Development", color: "from-blue-500 to-cyan-500" },
-  { name: "Backend Development", color: "from-green-500 to-emerald-500" },
-  { name: "Blockchain", color: "from-purple-500 to-pink-500" },
-  { name: "Mobile Development", color: "from-indigo-500 to-purple-500" },
-  { name: "Programming Languages", color: "from-blue-600 to-indigo-600" },
 ];
 
 const CertificatesHome = () => {
@@ -269,15 +235,6 @@ const CertificatesHome = () => {
                     <Calendar className="size-3" />
                     <span>{certificate.issueDate}</span>
                   </div>
-
-                  <motion.button
-                    className={`flex items-center gap-2 px-4 py-2 bg-gradient-to-r ${certificate.color} text-white text-xs font-medium rounded-lg hover:shadow-lg transition-all duration-300`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <ExternalLink className="size-3" />
-                    View Certificate
-                  </motion.button>
                 </div>
 
                 {/* Credential ID */}

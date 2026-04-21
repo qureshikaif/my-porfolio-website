@@ -70,29 +70,6 @@ const skillsData = [
     ],
   },
   {
-    category: "Blockchain & Web3",
-    skills: [
-      { name: "Ethereum", level: 75, color: "from-gray-400 to-gray-600" },
-      { name: "Solidity", level: 70, color: "from-blue-400 to-blue-600" },
-      { name: "Web3.js", level: 65, color: "from-orange-400 to-orange-600" },
-      { name: "MetaMask", level: 80, color: "from-orange-500 to-orange-700" },
-      {
-        name: "Smart Contracts",
-        level: 70,
-        color: "from-purple-400 to-purple-600",
-      },
-    ],
-  },
-  {
-    category: "Design & Tools",
-    skills: [
-      { name: "Figma", level: 80, color: "from-purple-400 to-purple-600" },
-      { name: "Adobe XD", level: 70, color: "from-pink-400 to-pink-600" },
-      { name: "Photoshop", level: 65, color: "from-blue-400 to-blue-600" },
-      { name: "Canva", level: 85, color: "from-cyan-400 to-cyan-600" },
-    ],
-  },
-  {
     category: "Development Tools",
     skills: [
       { name: "VS Code", level: 95, color: "from-blue-400 to-blue-600" },
@@ -216,9 +193,8 @@ const SkillsHome = () => {
         >
           A comprehensive overview of my technical expertise across{" "}
           <span className="text-gray-200 font-semibold">frontend</span>,{" "}
-          <span className="text-gray-200 font-semibold">backend</span>,{" "}
-          <span className="text-gray-200 font-semibold">mobile</span>, and{" "}
-          <span className="text-gray-200 font-semibold">blockchain</span>{" "}
+          <span className="text-gray-200 font-semibold">backend</span>, and{" "}
+          <span className="text-gray-200 font-semibold">mobile</span>{" "}
           development.
         </motion.p>
 
@@ -344,7 +320,6 @@ const SkillsHome = () => {
           {[
             "💻 Full Stack",
             "📱 Mobile First",
-            "🔗 Blockchain",
             "🎨 UI/UX",
             "☁️ Cloud",
             "🚀 Performance",

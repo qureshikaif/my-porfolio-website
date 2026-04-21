@@ -1,15 +1,13 @@
 "use client";
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { Github, Star, GitFork, Users } from "lucide-react";
+import { Github, Users } from "lucide-react";
 
 const repositories = [
   {
     name: "SF Business Solutions",
     description: "A modern business solution platform with React and Node.js",
     language: "TypeScript",
-    stars: 12,
-    forks: 3,
     color: "from-blue-500 to-purple-600",
     url: "https://github.com/qureshikaif/sf-business-solutions",
   },
@@ -18,8 +16,6 @@ const repositories = [
     description:
       "Automated crypto arbitrage trading bot with real-time analysis",
     language: "Python",
-    stars: 8,
-    forks: 2,
     color: "from-green-500 to-blue-600",
     url: "https://github.com/qureshikaif/arbitrage-trading-bot",
   },
@@ -27,8 +23,6 @@ const repositories = [
     name: "ADHD Coach App",
     description: "React Native app for ADHD coaching and task management",
     language: "React Native",
-    stars: 15,
-    forks: 4,
     color: "from-pink-500 to-rose-600",
     url: "https://github.com/qureshikaif/adhd-coach-app",
   },
@@ -36,8 +30,6 @@ const repositories = [
     name: "Nosh NFT Marketplace",
     description: "Decentralized NFT marketplace built on Ethereum",
     language: "Solidity",
-    stars: 20,
-    forks: 7,
     color: "from-orange-500 to-red-600",
     url: "https://github.com/qureshikaif/nosh-nft-marketplace",
   },
@@ -45,19 +37,8 @@ const repositories = [
     name: "Sudoku Solver",
     description: "AI-powered Sudoku solver using backtracking algorithm",
     language: "JavaScript",
-    stars: 6,
-    forks: 1,
     color: "from-yellow-500 to-orange-600",
     url: "https://github.com/qureshikaif/sudoku-solver",
-  },
-  {
-    name: "Pixpel Design Studio",
-    description: "Creative agency website with modern animations",
-    language: "Next.js",
-    stars: 10,
-    forks: 2,
-    color: "from-purple-500 to-indigo-600",
-    url: "https://github.com/qureshikaif/pixpel-design-studio",
   },
 ];
 
@@ -140,19 +121,6 @@ const GitHubStatsHome = () => {
           </div>
         </motion.div>
 
-        <motion.div
-          className="github-stat text-center group"
-          whileHover={{ scale: 1.1 }}
-        >
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity" />
-            <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-all duration-300">
-              <Star className="w-16 h-16 mx-auto mb-4 text-purple-400" />
-              <div className="text-3xl font-bold text-white mb-2">71</div>
-              <div className="text-gray-400">Total Stars</div>
-            </div>
-          </div>
-        </motion.div>
       </div>
 
       {/* Featured Repositories */}
@@ -184,12 +152,6 @@ const GitHubStatsHome = () => {
               <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all duration-300 h-full flex flex-col">
                 <div className="flex items-center justify-between mb-4">
                   <Github className="w-8 h-8 text-green-400" />
-                  <div className="flex items-center gap-2 text-sm text-gray-400">
-                    <Star className="w-4 h-4" />
-                    <span>{repo.stars}</span>
-                    <GitFork className="w-4 h-4" />
-                    <span>{repo.forks}</span>
-                  </div>
                 </div>
 
                 <h3 className="text-xl font-bold mb-3 group-hover:text-white transition-all duration-300">
@@ -206,7 +168,6 @@ const GitHubStatsHome = () => {
                   >
                     {repo.language}
                   </span>
-                  <span className="text-xs text-gray-500">Click to view</span>
                 </div>
               </div>
             </div>

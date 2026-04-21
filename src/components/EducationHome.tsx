@@ -15,7 +15,6 @@ const educations = [
     color: "from-blue-500 to-indigo-600",
     points: [
       "Achieved a GPA of 3.7/4.0.",
-      "Awarded Dean's List for academic excellence.",
       "Led a team to develop a blockchain-based project that won the university's innovation competition.",
       "Published a research paper on smart contracts in a peer-reviewed journal.",
     ],
