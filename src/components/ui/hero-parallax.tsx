@@ -11,7 +11,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import { Sparkles, Code, Coffee, Heart } from "lucide-react";
+import { Sparkles, Code, Terminal, Heart } from "lucide-react";
+import HeroCodeEditor from "@/components/HeroCodeEditor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,8 +28,7 @@ export const HeroParallax = ({
   const firstRow = products.slice(0, 5);
   const secondRow = products.slice(5, 10);
   const thirdRow = products.slice(10, 15);
-  const ref = React.useRef(null);
-  const heroRef = useRef<HTMLDivElement>(null);
+  const ref = React.useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -58,7 +58,7 @@ export const HeroParallax = ({
     springConfig
   );
   const translateY = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [-700, 500]),
+    useTransform(scrollYProgress, [0, 0.2], [-120, 200]),
     springConfig
   );
 
@@ -82,19 +82,8 @@ export const HeroParallax = ({
         repeat: -1,
       });
 
-      // Text reveal animation
-      gsap.fromTo(
-        ".hero-text",
-        { y: 100, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          stagger: 0.2,
-        }
-      );
-    }, heroRef);
+      // Text reveals are handled by framer-motion on each .hero-text element
+    }, ref);
 
     return () => ctx.revert();
   }, []);
@@ -102,7 +91,7 @@ export const HeroParallax = ({
   return (
     <div
       ref={ref}
-      className="h-[260vh] bg-[#0e191e] py-40 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
+      className="bg-[#0e191e] overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
     >
       {/* Floating Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -126,7 +115,7 @@ export const HeroParallax = ({
           translateY,
           opacity,
         }}
-        className=""
+        className="pt-20 pb-40"
       >
         <motion.div className="flex flex-row-reverse space-x-reverse space-x-20 mb-20">
           {firstRow.map((product) => (
@@ -134,6 +123,7 @@ export const HeroParallax = ({
               product={product}
               translate={translateX}
               key={product.title}
+              eager
             />
           ))}
         </motion.div>
@@ -166,24 +156,43 @@ export const Header = () => {
   return (
     <div
       ref={headerRef}
-      className="max-w-7xl relative mx-auto py-10 md:py-20 px-4 w-full left-0 top-0 text-white"
+      className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 pt-32 pb-12 text-white"
     >
       {/* Floating Icons */}
       <div className="absolute inset-0 pointer-events-none">
         <Code className="floating-icon absolute top-10 right-20 size-8 text-purple-400 opacity-60" />
-        <Coffee className="floating-icon absolute top-32 left-10 size-6 text-yellow-500 opacity-70" />
+        <Terminal className="floating-icon absolute top-32 left-10 size-6 text-yellow-500 opacity-70" />
         <Heart className="floating-icon absolute bottom-20 right-32 size-7 text-pink-500 opacity-60" />
         <Sparkles className="floating-icon absolute bottom-40 left-20 size-8 text-cyan-400 opacity-70" />
       </div>
+
+      {/* Interactive code editor */}
+      <HeroCodeEditor />
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        className="relative z-10"
+        className="relative z-10 lg:pr-[24rem]"
       >
+        {/* availability eyebrow */}
+        <motion.div
+          className="hero-text mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-sm"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+          </span>
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-gray-300">
+            Full-Stack Developer · Available for work
+          </span>
+        </motion.div>
+
         <motion.h1
-          className="hero-text text-2xl md:text-7xl font-bold relative mb-8"
+          className="hero-text font-display text-4xl md:text-7xl font-extrabold leading-[1.02] relative mb-6"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -201,8 +210,8 @@ export const Header = () => {
           </span>
           <br />
           <motion.span
-            className="text-white inline-block"
-            whileHover={{ scale: 1.05 }}
+            className="text-gradient inline-block pb-2"
+            whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
           >
             beautiful realities
@@ -210,12 +219,12 @@ export const Header = () => {
         </motion.h1>
 
         <motion.div
-          className="hero-text max-w-2xl mt-6 space-y-4"
+          className="hero-text max-w-2xl mt-4 space-y-3"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+          <p className="text-base text-gray-300 leading-relaxed">
             Transforming ideas into beautiful digital realities. As a{" "}
             <motion.span
               className="text-gray-200 font-semibold"
@@ -228,7 +237,7 @@ export const Header = () => {
             life.
           </p>
 
-          <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+          <p className="text-base text-gray-300 leading-relaxed">
             Whether it&apos;s building{" "}
             <motion.span
               className="text-gray-200 font-semibold"
@@ -249,7 +258,7 @@ export const Header = () => {
           </p>
 
           <motion.p
-            className="text-base md:text-lg text-gray-400 leading-relaxed"
+            className="text-base text-gray-400 leading-relaxed"
             whileInView={{ opacity: [0.7, 1, 0.7] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
@@ -262,7 +271,7 @@ export const Header = () => {
 
         {/* Call to Action */}
         <motion.div
-          className="hero-text flex flex-col sm:flex-row gap-4 mt-10"
+          className="hero-text flex flex-col sm:flex-row gap-4 mt-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
@@ -316,6 +325,26 @@ export const Header = () => {
             <div className="absolute inset-0 border border-gray-500 rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300 -z-10" />
           </motion.button>
         </motion.div>
+
+      </motion.div>
+
+      {/* scroll hint — pinned to the bottom center of the hero viewport */}
+      <motion.div
+        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 text-gray-500"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
+      >
+        <div className="flex h-9 w-5 items-start justify-center rounded-full border border-gray-600 p-1">
+          <motion.div
+            className="h-2 w-1 rounded-full bg-cyan-400"
+            animate={{ y: [0, 14, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </div>
+        <span className="font-mono text-xs uppercase tracking-[0.3em]">
+          scroll to explore
+        </span>
       </motion.div>
     </div>
   );
@@ -324,6 +353,7 @@ export const Header = () => {
 export const ProductCard = ({
   product,
   translate,
+  eager = false,
 }: {
   product: {
     title: string;
@@ -331,6 +361,7 @@ export const ProductCard = ({
     thumbnail: string | StaticImageData;
   };
   translate: MotionValue<number>;
+  eager?: boolean;
 }) => {
   return (
     <motion.div
@@ -357,6 +388,7 @@ export const ProductCard = ({
             src={product.thumbnail}
             height="600"
             width="600"
+            priority={eager}
             className="object-cover object-center h-full w-full group-hover/product:scale-110 transition-transform duration-500"
             alt={product.title}
           />

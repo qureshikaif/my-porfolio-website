@@ -1,6 +1,9 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { SectionHeading } from "./ui/section-heading";
+import { Reveal } from "./ui/reveal";
+import { Marquee } from "./ui/marquee";
 import {
   Github,
   Linkedin,
@@ -24,7 +27,7 @@ const contactMethods = [
   },
   {
     name: "LinkedIn",
-    handle: "Kaif Qureshi",
+    handle: "Mohammad Kaif Qureshi",
     url: "https://linkedin.com/in/kaif-qureshi-087ab6259",
     icon: Linkedin,
     color: "from-blue-500 to-blue-700",
@@ -34,8 +37,8 @@ const contactMethods = [
   },
   {
     name: "Email",
-    handle: "qureshikaif@gmail.com",
-    url: "mailto:qureshikaif@gmail.com",
+    handle: "kaifqureshi.dev@gmail.com",
+    url: "mailto:kaifqureshi.dev@gmail.com",
     icon: Mail,
     color: "from-red-500 to-red-700",
     hoverColor: "from-red-400 to-red-600",
@@ -66,7 +69,6 @@ const floatingEmojis = [
 ];
 
 const ContactHome = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   // Handle card hover events
@@ -76,10 +78,10 @@ const ContactHome = () => {
 
   return (
     <div
-      ref={sectionRef}
       data-section="contact"
-      className="bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#16213e] py-20 px-8 lg:px-24 text-white overflow-hidden relative"
+      className="bg-gradient-to-b from-[#0a1114] via-[#0e191e] to-[#0a1114] py-24 px-8 lg:px-24 text-white overflow-hidden relative"
     >
+      <div className="bg-grid pointer-events-none absolute inset-0" />
       {/* Enhanced background effects */}
       <div className="absolute inset-0">
         <div className="absolute top-20 right-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
@@ -109,40 +111,31 @@ const ContactHome = () => {
         ))}
       </div>
 
-      {/* Title */}
-      <motion.h1
-        className="lg:text-6xl text-4xl font-extrabold text-center mb-8 relative"
-      >
-        <span className="text-white">
-          {`Let's`} Connect
-        </span>
-        <motion.span
-          className="absolute -top-4 -right-4 text-2xl"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-        >
-          🌟
-        </motion.span>
-      </motion.h1>
+      <SectionHeading
+        index="08"
+        kicker="What's next"
+        title={`Let's`}
+        accent="Connect"
+      />
 
-      <motion.p
-        className="text-xl text-gray-300 text-center max-w-4xl mx-auto mb-16 leading-relaxed"
-      >
-        Ready to collaborate on something amazing? {`I'm`} just a message away!
-        Whether {`it's`} a{" "}
-        <span className="text-gray-200 font-semibold">new project</span>,{" "}
-        <span className="text-gray-200 font-semibold">freelance work</span>, or
-        just a{" "}
-        <span className="text-gray-200 font-semibold">friendly chat</span> about
-        tech.
-      </motion.p>
+      <Reveal>
+        <p className="text-xl text-gray-300 text-center max-w-4xl mx-auto mb-16 leading-relaxed">
+          Ready to collaborate on something amazing? {`I'm`} just a message
+          away! Whether {`it's`} a{" "}
+          <span className="text-white font-semibold">new project</span>,{" "}
+          <span className="text-white font-semibold">freelance work</span>, or
+          just a{" "}
+          <span className="text-white font-semibold">friendly chat</span> about
+          tech.
+        </p>
+      </Reveal>
 
       {/* Contact Cards */}
       <div className="contact-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
         {contactMethods.map((method, index) => (
+          <Reveal key={index} delay={index * 0.1} className="h-full">
           <motion.div
-            key={index}
-            className={`contact-card contact-card-${index} group cursor-pointer`}
+            className={`contact-card contact-card-${index} group cursor-pointer h-full`}
             whileHover={{ scale: 1.05, y: -10 }}
             transition={{ duration: 0.3 }}
             onClick={() => window.open(method.url, "_blank")}
@@ -199,12 +192,13 @@ const ContactHome = () => {
               </div>
             </div>
           </motion.div>
+          </Reveal>
         ))}
       </div>
 
       {/* Contact Details */}
-      <motion.div className="contact-details text-center max-w-4xl mx-auto mb-16">
-        <h2 className="text-3xl font-bold mb-8">
+      <Reveal className="contact-details text-center max-w-4xl mx-auto mb-16">
+        <h2 className="font-display text-3xl font-bold mb-8">
           <span className="text-white">
             Get in Touch
           </span>
@@ -254,10 +248,10 @@ const ContactHome = () => {
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </Reveal>
 
       {/* Call to Action */}
-      <motion.div className="text-center">
+      <Reveal className="text-center">
         <div className="bg-gradient-to-r from-purple-900/20 to-pink-900/20 backdrop-blur-sm rounded-2xl p-8 border border-gray-800 max-w-3xl mx-auto">
           <motion.div
             className="text-4xl mb-4"
@@ -267,7 +261,7 @@ const ContactHome = () => {
             🚀
           </motion.div>
 
-          <h2 className="text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-bold mb-4">
             <span className="text-white">
               Ready to Build Something Amazing?
             </span>
@@ -280,7 +274,7 @@ const ContactHome = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.a
-              href="mailto:qureshikaif@gmail.com"
+              href="mailto:kaifqureshi.dev@gmail.com"
               className="inline-flex items-center gap-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 hover:scale-105"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -302,7 +296,34 @@ const ContactHome = () => {
             </motion.a>
           </div>
         </div>
-      </motion.div>
+      </Reveal>
+
+      {/* Outlined marquee band */}
+      <div className="relative mt-24 -mx-8 lg:-mx-24">
+        <Marquee duration={28}>
+          {[
+            "LET'S BUILD SOMETHING",
+            "AVAILABLE FOR WORK",
+            "FULL STACK DEVELOPER",
+          ].map((phrase) => (
+            <span
+              key={phrase}
+              className="flex items-center gap-6 whitespace-nowrap"
+            >
+              <span className="text-stroke font-display text-6xl font-extrabold uppercase lg:text-8xl">
+                {phrase}
+              </span>
+              <span className="text-gradient font-display text-5xl lg:text-7xl">
+                ✦
+              </span>
+            </span>
+          ))}
+        </Marquee>
+
+        <p className="mt-12 text-center font-mono text-xs uppercase tracking-[0.35em] text-gray-500">
+          © {new Date().getFullYear()} Mohammad Kaif Qureshi — Karachi, PK
+        </p>
+      </div>
     </div>
   );
 };

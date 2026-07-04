@@ -1,7 +1,9 @@
 "use client";
-import React, { useRef } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Award, Calendar, Verified } from "lucide-react";
+import { SectionHeading } from "./ui/section-heading";
+import { Reveal } from "./ui/reveal";
 
 const certificates = [
   {
@@ -73,7 +75,6 @@ const categories = [
 ];
 
 const CertificatesHome = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = React.useState("All");
 
   const filteredCertificates =
@@ -112,27 +113,23 @@ const CertificatesHome = () => {
   };
 
   return (
-    <div
-      ref={sectionRef}
-      className="bg-[#0e191e] py-20 px-8 lg:px-24 text-white overflow-hidden relative"
-    >
-      <motion.h1
-        className="lg:text-6xl text-3xl font-extrabold text-center mb-16"
-      >
-        <span className="text-white">
-          Certifications & Achievements
-        </span>
-      </motion.h1>
+    <div className="bg-[#0a1114] py-24 px-8 lg:px-24 text-white overflow-hidden relative">
+      <SectionHeading
+        index="07"
+        kicker="Proof of work"
+        title="Certifications &"
+        accent="Achievements"
+      />
 
       {/* Category Filters */}
-      <div className="filter-section flex flex-wrap justify-center gap-4 mb-12">
+      <Reveal className="filter-section flex flex-wrap justify-center gap-4 mb-12">
         {categories.map((category) => (
           <motion.button
             key={category.name}
-            className={`filter-button px-6 py-3 rounded-full border transition-all duration-300 ${
+            className={`filter-button px-6 py-2.5 rounded-full border font-mono text-sm uppercase tracking-wider transition-all duration-300 ${
               selectedCategory === category.name
                 ? `bg-gradient-to-r ${category.color} text-white border-transparent shadow-lg`
-                : "border-gray-600 text-gray-300 hover:border-gray-500 hover:text-white"
+                : "border-gray-700 text-gray-300 hover:border-cyan-400/50 hover:text-white"
             }`}
             onClick={() => setSelectedCategory(category.name)}
             whileHover={{ scale: 1.05 }}
@@ -141,26 +138,28 @@ const CertificatesHome = () => {
             {category.name}
           </motion.button>
         ))}
-      </div>
+      </Reveal>
 
       {/* Certificates Grid */}
       <div className="certificates-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
         {filteredCertificates.map((certificate, index) => (
+          <Reveal key={certificate.id} delay={(index % 3) * 0.1} className="h-full">
           <motion.div
-            key={certificate.id}
-            className="certificate-card group"
+            className="certificate-card group h-full"
             whileHover={{ scale: 1.02, y: -5 }}
             transition={{ duration: 0.3 }}
             layout
           >
-            <div className="relative">
+            <div className="relative h-full">
               {/* Gradient background */}
               <div
-                className={`absolute inset-0 bg-gradient-to-r ${certificate.color} opacity-5 rounded-2xl blur-xl`}
+                className={`absolute inset-0 bg-gradient-to-r ${certificate.color} opacity-5 rounded-2xl blur-xl group-hover:opacity-15 transition-opacity`}
               />
 
               {/* Certificate Card */}
-              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all duration-300 h-full">
+              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 group-hover:border-gray-600 transition-all duration-300 h-full overflow-hidden">
+                {/* shine sweep */}
+                <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 {/* Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -201,7 +200,7 @@ const CertificatesHome = () => {
 
                 {/* Title and Issuer */}
                 <div className="mb-4">
-                  <h3 className="text-lg font-bold mb-2 group-hover:text-white transition-all duration-300">
+                  <h3 className="font-display text-lg font-bold mb-2 group-hover:text-white transition-all duration-300">
                     {certificate.title}
                   </h3>
                   <p className="text-gray-400 text-sm font-medium">
@@ -239,13 +238,14 @@ const CertificatesHome = () => {
 
                 {/* Credential ID */}
                 <div className="mt-3 pt-3 border-t border-gray-800">
-                  <p className="text-xs text-gray-500">
+                  <p className="font-mono text-xs text-gray-500">
                     ID: {certificate.credentialId}
                   </p>
                 </div>
               </div>
             </div>
           </motion.div>
+          </Reveal>
         ))}
       </div>
 

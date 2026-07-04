@@ -1,7 +1,10 @@
 "use client";
-import { useRef } from "react";
 import { motion } from "framer-motion";
-import { Music, Coffee, Heart, MapPin, Zap, Brain, Rocket } from "lucide-react";
+import { Music, Terminal, Heart, MapPin, Zap, Brain, Rocket } from "lucide-react";
+import { SectionHeading } from "./ui/section-heading";
+import { Reveal } from "./ui/reveal";
+import { TiltCard } from "./ui/tilt-card";
+import { Counter } from "./ui/counter";
 
 const funFacts = [
   {
@@ -13,9 +16,9 @@ const funFacts = [
     bgColor: "bg-pink-500/20",
   },
   {
-    icon: Coffee,
-    title: "Code & Coffee ☕",
-    description: "Fueled by caffeine and powered by passion for clean code.",
+    icon: Terminal,
+    title: "Clean Code Advocate 💻",
+    description: "Powered by passion for elegant, maintainable, clean code.",
     color: "from-amber-500 to-orange-500",
     bgColor: "bg-amber-500/20",
   },
@@ -39,143 +42,123 @@ const personalStats = [
   { label: "Years Coding", value: "3+", icon: "💻" },
   { label: "Projects Built", value: "20+", icon: "🚀" },
   { label: "Technologies Mastered", value: "15+", icon: "⚡" },
-  { label: "Coffee Cups Daily", value: "4", icon: "☕" },
+  { label: "Late-Night Commits", value: "∞", icon: "🌙" },
   { label: "Music Hours/Day", value: "8+", icon: "🎵" },
   { label: "GitHub Commits", value: "200+", icon: "📊" },
 ];
 
 const AboutMeHome = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
   return (
-    <div
-      ref={sectionRef}
-      className="bg-[#0e191e] py-20 px-8 lg:px-24 text-white overflow-hidden relative"
-    >
-      <motion.h1
-        className="lg:text-6xl text-3xl font-extrabold text-center mb-8"
-      >
-        <span className="text-white">
-          More About Me
-        </span>
-      </motion.h1>
+    <div className="relative overflow-hidden bg-[#0a1114] px-8 py-24 text-white lg:px-24">
+      <div className="bg-grid pointer-events-none absolute inset-0" />
 
-      <motion.p
-        className="text-xl text-gray-300 text-center max-w-3xl mx-auto mb-16 leading-relaxed"
-      >
-        Beyond the code, {`I'm`} a{" "}
-        <span className="text-gray-200 font-semibold">music enthusiast</span>{" "}
-        from{" "}
-        <span className="text-gray-200 font-semibold">Karachi, Pakistan</span>{" "}
-        who believes that the best solutions come from{" "}
-        <span className="text-gray-200 font-semibold">creativity</span> and{" "}
-        <span className="text-gray-200 font-semibold">passion</span>! 🌟
-      </motion.p>
+      <SectionHeading
+        index="01"
+        kicker="Behind the code"
+        title="More About"
+        accent="Me"
+      />
+
+      <Reveal>
+        <p className="mx-auto mb-16 max-w-3xl text-center text-xl leading-relaxed text-gray-300">
+          Beyond the code, {`I'm`} a{" "}
+          <span className="font-semibold text-white">music enthusiast</span>{" "}
+          from{" "}
+          <span className="font-semibold text-white">Karachi, Pakistan</span>{" "}
+          who believes that the best solutions come from{" "}
+          <span className="text-gradient font-semibold">creativity</span> and{" "}
+          <span className="text-gradient font-semibold">passion</span>! 🌟
+        </p>
+      </Reveal>
 
       {/* Fun Facts Grid */}
-      <div className="fun-facts-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div className="mb-20 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
         {funFacts.map((fact, index) => (
-          <motion.div
-            key={index}
-            className="fun-fact-card group"
-            whileHover={{ scale: 1.05, y: -5 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="relative">
-              {/* Gradient background */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${fact.color} opacity-5 rounded-2xl blur-xl`}
-              />
-
-              {/* Card content */}
-              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all duration-300 text-center h-full">
+          <Reveal key={index} delay={index * 0.1}>
+            <TiltCard className="group h-full">
+              <div className="relative h-full">
                 <div
-                  className={`w-16 h-16 rounded-full ${fact.bgColor} flex items-center justify-center mx-auto mb-4 floating-icon`}
-                >
-                  <fact.icon className="size-8 text-white" />
+                  className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${fact.color} opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-15`}
+                />
+
+                <div className="relative h-full rounded-2xl border border-gray-800 bg-gray-900/50 p-6 text-center backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+                  <div
+                    className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full ${fact.bgColor} animate-float`}
+                    style={{ animationDelay: `${index * 0.4}s` }}
+                  >
+                    <fact.icon className="size-8 text-white" />
+                  </div>
+
+                  <h3 className="mb-3 font-display text-lg font-bold">
+                    {fact.title}
+                  </h3>
+
+                  <p className="text-sm leading-relaxed text-gray-400 transition-colors group-hover:text-gray-300">
+                    {fact.description}
+                  </p>
                 </div>
-
-                <h3 className="text-lg font-bold mb-3 group-hover:text-white transition-all duration-300">
-                  {fact.title}
-                </h3>
-
-                <p className="text-gray-400 text-sm leading-relaxed group-hover:text-gray-300 transition-colors">
-                  {fact.description}
-                </p>
               </div>
-            </div>
-          </motion.div>
+            </TiltCard>
+          </Reveal>
         ))}
       </div>
 
       {/* Personal Stats */}
-      <motion.div
-        className="text-center mb-12"
-      >
-        <h2 className="text-3xl font-bold mb-4">
-          <span className="text-white">
-            Quick Stats About Me
-          </span>
+      <Reveal className="mb-12 text-center">
+        <h2 className="font-display text-3xl font-bold text-white">
+          Quick Stats About Me
         </h2>
-        <p className="text-gray-400">Numbers that define my journey</p>
-      </motion.div>
+        <p className="mt-2 font-mono text-sm text-gray-400">
+          numbers that define my journey
+        </p>
+      </Reveal>
 
-      <div className="stats-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 max-w-5xl mx-auto">
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
         {personalStats.map((stat, index) => (
-          <motion.div
-            key={index}
-            className="stat-item text-center group"
-            whileHover={{ scale: 1.1 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
-              <div className="text-3xl mb-2">{stat.icon}</div>
-              <div className="text-2xl font-bold text-white mb-1 group-hover:text-gray-200 transition-all duration-300">
-                {stat.value}
+          <Reveal key={index} delay={index * 0.06}>
+            <motion.div
+              className="group text-center"
+              whileHover={{ scale: 1.08, y: -4 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-6 backdrop-blur-sm transition-colors duration-300 group-hover:border-cyan-400/40">
+                <div className="mb-2 text-3xl">{stat.icon}</div>
+                <Counter
+                  value={stat.value}
+                  className="font-display text-2xl font-bold text-white"
+                />
+                <div className="mt-1 text-xs font-medium text-gray-400">
+                  {stat.label}
+                </div>
               </div>
-              <div className="text-xs text-gray-400 font-medium">
-                {stat.label}
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </Reveal>
         ))}
       </div>
 
       {/* Location & Contact Info */}
-      <motion.div
-        className="mt-16 text-center"
-      >
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-300">
-          <motion.div
-            className="flex items-center gap-3"
-            whileHover={{ scale: 1.05 }}
-          >
-            <MapPin className="size-5 text-green-400" />
-            <span>Karachi, Pakistan</span>
-          </motion.div>
-
-          <motion.div
-            className="flex items-center gap-3"
-            whileHover={{ scale: 1.05 }}
-          >
-            <Heart className="size-5 text-red-400" />
-            <span>Open to collaborations</span>
-          </motion.div>
-
-          <motion.div
-            className="flex items-center gap-3"
-            whileHover={{ scale: 1.05 }}
-          >
-            <Zap className="size-5 text-yellow-400" />
-            <span>Always learning</span>
-          </motion.div>
+      <Reveal delay={0.1} className="mt-16 text-center">
+        <div className="flex flex-col items-center justify-center gap-8 text-gray-300 sm:flex-row">
+          {[
+            { icon: MapPin, color: "text-green-400", label: "Karachi, Pakistan" },
+            { icon: Heart, color: "text-red-400", label: "Open to collaborations" },
+            { icon: Zap, color: "text-yellow-400", label: "Always learning" },
+          ].map((item) => (
+            <motion.div
+              key={item.label}
+              className="flex items-center gap-3"
+              whileHover={{ scale: 1.05 }}
+            >
+              <item.icon className={`size-5 ${item.color}`} />
+              <span>{item.label}</span>
+            </motion.div>
+          ))}
         </div>
-      </motion.div>
+      </Reveal>
 
       {/* Decorative elements */}
-      <div className="absolute top-20 right-20 w-64 h-64 bg-pink-500/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-20 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl animate-pulse delay-2000" />
+      <div className="pointer-events-none absolute right-20 top-20 h-64 w-64 animate-pulse rounded-full bg-pink-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-20 left-20 h-48 w-48 animate-pulse rounded-full bg-purple-500/10 blur-3xl delay-1000" />
     </div>
   );
 };

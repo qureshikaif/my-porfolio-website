@@ -2,23 +2,186 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Correcting the syntax for the scrollbar styles */
+:root {
+  --bg: #0e191e;
+  --bg-deep: #0a1114;
+  --ink: #e8f0f2;
+  --violet: #a855f7;
+  --pink: #ec4899;
+  --cyan: #22d3ee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.45);
+  color: #fff;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
-  background-color: red;
+  width: 8px;
+  background-color: var(--bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #4a5568;
-  border-radius: 10px;
+  background: linear-gradient(180deg, var(--violet), var(--pink), var(--cyan));
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #2d3748;
+  background-color: var(--bg-deep);
 }
 
-/* Correcting the syntax for the class styles */
 .nav-social-icons {
   width: 40px;
   height: 40px;
+}
+
+/* Film grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle blueprint grid */
+.bg-grid {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 40%, black 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 40%, black 25%, transparent 75%);
+}
+
+/* Signature gradient text */
+.text-gradient {
+  background: linear-gradient(100deg, var(--violet), var(--pink) 45%, var(--cyan) 90%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-drift 6s ease-in-out infinite;
+}
+
+/* Outlined display text (marquee band) */
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(232, 240, 242, 0.22);
+  color: transparent;
+}
+
+@keyframes gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 3D scroll floater — holographic code window */
+.floater-scene {
+  perspective: 1000px;
+  filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.35));
+}
+
+.holo-layer {
+  transform-style: preserve-3d;
+}
+
+@keyframes code-type {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Custom cursor */
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@keyframes caret-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-rev {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

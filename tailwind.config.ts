@@ -12,10 +12,21 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      fontFamily: {
+        display: ["var(--font-display)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+      },
+      colors: {
+        base: "#0e191e",
+        "base-deep": "#0a1114",
+      },
       animation: {
         aurora: "aurora 60s linear infinite",
         shimmer: "shimmer 2s linear infinite",
         "spin-slow": "spin 3s linear infinite",
+        marquee: "marquee 32s linear infinite",
+        float: "float 4s ease-in-out infinite",
       },
       keyframes: {
         aurora: {
@@ -33,6 +44,14 @@ const config: Config = {
           to: {
             backgroundPosition: "-200% 0",
           },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-12px)" },
         },
       },
     },

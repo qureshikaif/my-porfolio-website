@@ -1,9 +1,10 @@
 "use client";
-import { useRef } from "react";
 import { motion } from "framer-motion";
 import { BackgroundGradient } from "./ui/background-gradient";
+import { SectionHeading } from "./ui/section-heading";
+import { Reveal } from "./ui/reveal";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Pixpel from "@/../public/thumbnails/pixpel.png";
 import Summare_AI from "@/../public/thumbnails/summare-ai.png";
 import SF_Business from "@/../public/thumbnails/sf-business-solutions.png";
@@ -14,7 +15,23 @@ import PixpelApp from "@/../public/thumbnails/pxipel-app.jpeg";
 import ADHD_Coach_App from "@/../public/thumbnails/adhd-coach-app.jpeg";
 import Link from "next/link";
 
-const webprojects = [
+type CardProject = {
+  id: string;
+  title: string;
+  techStack: string[];
+  description: string;
+  link: string;
+  color: string;
+  // Projects with a screenshot + full case study get a detail page.
+  // Resume-sourced projects without one just link straight out.
+  banner?: StaticImageData;
+  images?: StaticImageData[];
+  startDate?: string;
+  endDate?: string;
+  organization?: string;
+};
+
+const webprojects: CardProject[] = [
   {
     id: "pixpel-web",
     banner: Pixpel,
@@ -99,9 +116,27 @@ const webprojects = [
     organization: "TechNTech Co.",
     color: "from-indigo-500 to-purple-500",
   },
+  {
+    id: "launchieve",
+    title: "Launchieve",
+    techStack: ["Next.js", "Framer Motion", "Calendly"],
+    description:
+      "A marketing website built and deployed with Next.js, featuring scroll and UI animations powered by Framer Motion, Calendly appointment scheduling, and responsive, reusable page sections.",
+    link: "https://launchieve.com",
+    color: "from-fuchsia-500 to-purple-500",
+  },
+  {
+    id: "mhrm-traders",
+    title: "MHRM Traders",
+    techStack: ["Next.js", "Supabase", "Vercel"],
+    description:
+      "A business website built with Next.js and deployed on Vercel, backed by Supabase for data storage, with a custom admin dashboard to manage products and site content.",
+    link: "https://mhrm-traders.vercel.app",
+    color: "from-emerald-500 to-teal-500",
+  },
 ];
 
-const mobileprojects = [
+const mobileprojects: CardProject[] = [
   {
     id: "pixpel-app",
     banner: PixpelApp,
@@ -136,41 +171,94 @@ const mobileprojects = [
     organization: "ADHD Coach Inc.",
     color: "from-blue-500 to-cyan-500",
   },
+  {
+    id: "beam-fitness",
+    title: "Beam Fitness",
+    techStack: ["React Native", "Expo", "TanStack Query"],
+    description:
+      "A cross-platform fitness app built with Expo, Gorhom Bottom Sheets, and React Hook Form. Published and maintained on both the Google Play Store and Apple App Store.",
+    link: "https://play.google.com/store/apps/details?id=com.beamfitness.app",
+    color: "from-orange-500 to-red-500",
+  },
+  {
+    id: "muzzgen",
+    title: "MuzzGen",
+    techStack: ["React Native", "Expo", "Unistyles"],
+    description:
+      "A social networking app for Muslims built with React Native and Expo, styled with Unistyles. Features anonymous posting, an AI Islamic assistant, prayer times, and a Hijri calendar.",
+    link: "https://play.google.com/store/apps/details?id=com.MuzzGen&hl=en",
+    color: "from-green-500 to-emerald-500",
+  },
 ];
 
-const ProjectsHome = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
+const initials = (title: string) => {
+  const words = title.trim().split(/\s+/);
+  return (
+    words.length > 1
+      ? words.map((w) => w[0]).join("")
+      : title.slice(0, 2)
+  )
+    .toUpperCase()
+    .slice(0, 3);
+};
 
+// Branded placeholder for projects that have no screenshot yet.
+const BannerFallback = ({
+  title,
+  color,
+  className,
+}: {
+  title: string;
+  color: string;
+  className?: string;
+}) => (
+  <div
+    className={`relative flex w-full items-center justify-center overflow-hidden bg-gradient-to-br ${color} ${className}`}
+  >
+    <div className="absolute inset-0 bg-[#0e191e]/55" />
+    <div className="bg-grid absolute inset-0 opacity-50" />
+    <span className="absolute left-3 top-2 font-mono text-xs text-white/70">
+      {"</>"}
+    </span>
+    <span className="relative font-display text-5xl font-extrabold tracking-tight text-white drop-shadow-lg">
+      {initials(title)}
+    </span>
+  </div>
+);
+
+const SubHeading = ({ label }: { label: string }) => (
+  <Reveal className="mb-8">
+    <div className="flex items-center gap-4">
+      <h2 className="font-display text-2xl font-bold text-white lg:text-3xl">
+        {label}
+      </h2>
+      <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
+    </div>
+  </Reveal>
+);
+
+const ProjectsHome = () => {
   return (
     <div
-      ref={sectionRef}
       data-section="projects"
-      className="bg-[#0e191e] py-20 px-8 lg:px-24 text-white overflow-hidden relative"
+      className="bg-[#0e191e] py-24 px-8 lg:px-24 text-white overflow-hidden relative"
     >
-      {/* Main Title */}
-      <motion.h1
-        className="lg:text-6xl text-3xl font-extrabold text-center mb-16"
-      >
-        <span className="text-white">
-          Featured Projects
-        </span>
-      </motion.h1>
+      <SectionHeading
+        index="02"
+        kicker="Things I've built"
+        title="Featured"
+        accent="Projects"
+      />
 
       {/* Web Apps Section */}
-      <motion.h2
-        className="section-title text-2xl lg:text-3xl font-bold mb-8 text-left"
-      >
-        <span className="text-gray-200">
-          🌐 Web Applications
-        </span>
-      </motion.h2>
+      <SubHeading label="🌐 Web Applications" />
 
       <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
         {webprojects.map((project, index) => (
+          <Reveal key={project.id} delay={(index % 3) * 0.1} className="h-full">
           <motion.div
-            key={project.id}
-            className="project-card group"
-            whileHover={{ scale: 1.05, y: -10 }}
+            className="project-card group h-full"
+            whileHover={{ scale: 1.03, y: -10 }}
             transition={{ duration: 0.3 }}
           >
             <div className="relative">
@@ -182,19 +270,27 @@ const ProjectsHome = () => {
               {/* Project Card */}
               <BackgroundGradient className="bg-[#0e191e] text-white p-0 dark:bg-zinc-900">
                 <div className="relative overflow-hidden">
-                  <Image
-                    src={project.banner}
-                    alt={project.title}
-                    height="300"
-                    width="400"
-                    className="object-cover w-full h-48 group-hover:scale-110 transition-transform duration-300"
-                  />
+                  {project.banner ? (
+                    <Image
+                      src={project.banner}
+                      alt={project.title}
+                      height="300"
+                      width="400"
+                      className="object-cover w-full h-48 group-hover:scale-110 transition-transform duration-300"
+                    />
+                  ) : (
+                    <BannerFallback
+                      title={project.title}
+                      color={project.color}
+                      className="h-48 transition-transform duration-300 group-hover:scale-110"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-bold group-hover:text-white transition-all duration-300">
+                    <h3 className="font-display text-lg font-bold group-hover:text-white transition-all duration-300">
                       {project.title}
                     </h3>
                     <ExternalLink className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -223,12 +319,14 @@ const ProjectsHome = () => {
 
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    <Link
-                      href={`/project/${project.id}`}
-                      className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 text-center"
-                    >
-                      Learn More
-                    </Link>
+                    {project.banner && (
+                      <Link
+                        href={`/project/${project.id}`}
+                        className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 text-center"
+                      >
+                        Learn More
+                      </Link>
+                    )}
                     <Link
                       href={project.link}
                       target="_blank"
@@ -241,24 +339,19 @@ const ProjectsHome = () => {
               </BackgroundGradient>
             </div>
           </motion.div>
+          </Reveal>
         ))}
       </div>
 
       {/* Mobile Apps Section */}
-      <motion.h2
-        className="section-title text-2xl lg:text-3xl font-bold mb-8 text-left"
-      >
-        <span className="text-gray-200">
-          📱 Mobile Applications
-        </span>
-      </motion.h2>
+      <SubHeading label="📱 Mobile Applications" />
 
       <div className="mobile-projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {mobileprojects.map((project, index) => (
+          <Reveal key={project.id} delay={index * 0.1} className="h-full">
           <motion.div
-            key={project.id}
-            className="mobile-project-card group"
-            whileHover={{ scale: 1.05, y: -10 }}
+            className="mobile-project-card group h-full"
+            whileHover={{ scale: 1.03, y: -10 }}
             transition={{ duration: 0.3 }}
           >
             <div className="relative">
@@ -270,19 +363,27 @@ const ProjectsHome = () => {
               {/* Mobile Project Card */}
               <BackgroundGradient className="bg-[#0e191e] rounded-2xl text-white max-w-sm p-0 dark:bg-zinc-900 overflow-hidden">
                 <div className="relative overflow-hidden rounded-t-2xl">
-                  <Image
-                    src={project.banner}
-                    alt={project.title}
-                    height="400"
-                    width="300"
-                    className="object-cover w-full h-64 group-hover:scale-110 transition-transform duration-300"
-                  />
+                  {project.banner ? (
+                    <Image
+                      src={project.banner}
+                      alt={project.title}
+                      height="400"
+                      width="300"
+                      className="object-cover w-full h-64 group-hover:scale-110 transition-transform duration-300"
+                    />
+                  ) : (
+                    <BannerFallback
+                      title={project.title}
+                      color={project.color}
+                      className="h-64 transition-transform duration-300 group-hover:scale-110"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-bold group-hover:text-white transition-all duration-300">
+                    <h3 className="font-display text-lg font-bold group-hover:text-white transition-all duration-300">
                       {project.title}
                     </h3>
                     <ExternalLink className="size-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -311,24 +412,27 @@ const ProjectsHome = () => {
 
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    <Link
-                      href={`/project/${project.id}`}
-                      className="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 text-center"
-                    >
-                      Learn More
-                    </Link>
+                    {project.banner && (
+                      <Link
+                        href={`/project/${project.id}`}
+                        className="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 text-center"
+                      >
+                        Learn More
+                      </Link>
+                    )}
                     <Link
                       href={project.link}
                       target="_blank"
                       className="flex-1 bg-gray-800 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-gray-700 transition-all duration-300 text-center"
                     >
-                      View Code
+                      {project.banner ? "View Code" : "View App"}
                     </Link>
                   </div>
                 </div>
               </BackgroundGradient>
             </div>
           </motion.div>
+          </Reveal>
         ))}
       </div>
 

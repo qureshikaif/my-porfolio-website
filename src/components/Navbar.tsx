@@ -66,7 +66,7 @@ const socialLinks = [
   },
   {
     name: "Email",
-    url: "mailto:qureshikaif@gmail.com",
+    url: "mailto:kaifqureshi.dev@gmail.com",
     icon: Mail,
     color: "hover:text-red-400",
   },
@@ -141,7 +141,7 @@ const Navbar = () => {
                   <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white/20 group-hover:border-white/30 transition-all duration-300">
                     <Image
                       src="/my-image.png"
-                      alt="Muhammad Kaif Qureshi"
+                      alt="Mohammad Kaif Qureshi"
                       width={50}
                       height={50}
                       className="w-full h-full object-contain"
@@ -149,10 +149,10 @@ const Navbar = () => {
                   </div>
                 </div>
                 <div className="hidden sm:block">
-                  <h1 className="text-xl lg:text-2xl font-bold text-white/95 group-hover:text-white transition-colors">
+                  <h1 className="font-display text-xl lg:text-2xl font-bold text-white/95 group-hover:text-white transition-colors">
                     MKQ
                   </h1>
-                  <p className="text-xs text-white/60 -mt-1">
+                  <p className="font-mono text-[10px] tracking-wider text-white/60 -mt-1">
                     Full Stack Developer
                   </p>
                 </div>
