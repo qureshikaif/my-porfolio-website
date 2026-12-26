@@ -65,7 +65,7 @@ const AboutMeHome = () => {
           <Reveal key={index} delay={index * 0.1}>
             <TiltCard className="group h-full">
               <div className="relative h-full">
-                <div className="relative h-full rounded-2xl border border-gray-800 bg-gray-900/50 p-6 text-center backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+                <div className="relative h-full rounded-2xl border border-gray-800 bg-gray-900/50 p-6 text-center transition-colors duration-300 group-hover:border-gray-600">
                   <div
                     className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/10"
                   >
@@ -101,7 +101,7 @@ const AboutMeHome = () => {
               whileHover={{ scale: 1.08, y: -4 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="h-full rounded-xl border border-gray-800 bg-gray-900/50 px-2 py-4 sm:p-6 backdrop-blur-sm transition-colors duration-300 group-hover:border-cyan-400/40">
+              <div className="h-full rounded-xl border border-gray-800 bg-gray-900/50 px-2 py-4 sm:p-6 transition-colors duration-300 group-hover:border-cyan-400/40">
                 <Counter
                   value={stat.value}
                   className="font-display text-2xl font-bold text-white"

@@ -30,7 +30,7 @@ const skillsData = [
 ];
 
 const Chip = ({ label }: { label: string }) => (
-  <span className="whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-gray-300 backdrop-blur-sm transition-colors hover:border-cyan-400/50 hover:text-white">
+  <span className="whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-gray-300 transition-colors hover:border-cyan-400/50 hover:text-white">
     {label}
   </span>
 );
@@ -60,7 +60,7 @@ const SkillsHome = () => {
         {skillsData.map((category, categoryIndex) => (
           <Reveal key={category.category} delay={categoryIndex * 0.08} className="h-full">
             <div className="group relative h-full">
-              <div className="relative h-full rounded-2xl border border-gray-800 bg-gray-900/50 p-6 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+              <div className="relative h-full rounded-2xl border border-gray-800 bg-gray-900/50 p-6 transition-colors duration-300 group-hover:border-gray-600">
                 <div className="mb-5 flex items-center gap-3">
                   <h3 className="font-display text-lg font-bold text-white">
                     {category.category}

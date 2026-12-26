@@ -90,7 +90,7 @@ const ContactHome = () => {
             <div className="relative h-full">
               
 
-                              <div className={`relative bg-gray-900/50 backdrop-blur-sm border ${
+                              <div className={`relative bg-gray-900/50 border ${
                   hoveredCard === index ? 'border-gray-600' : 'border-gray-800'
                 } rounded-2xl p-5 lg:p-6 hover:border-gray-700 transition-all duration-300 h-full flex flex-col items-center text-center`}>
                 <div
@@ -140,7 +140,7 @@ const ContactHome = () => {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
+            <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
               <MapPin className="w-8 h-8 text-blue-400 mx-auto mb-3" />
               <h3 className="font-bold mb-2">Location</h3>
               <p className="text-gray-400 text-sm">Karachi, Pakistan</p>
@@ -153,7 +153,7 @@ const ContactHome = () => {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
+            <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
               <MessageSquare className="w-8 h-8 text-blue-400 mx-auto mb-3" />
               <h3 className="font-bold mb-2">Response Time</h3>
               <p className="text-gray-400 text-sm">Usually within 24 hours</p>
@@ -168,7 +168,7 @@ const ContactHome = () => {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
+            <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all duration-300">
               <Briefcase className="w-8 h-8 text-blue-400 mx-auto mb-3" />
               <h3 className="font-bold mb-2">Availability</h3>
               <p className="text-gray-400 text-sm">Open to new opportunities</p>
@@ -182,7 +182,7 @@ const ContactHome = () => {
 
       {/* Call to Action */}
       <Reveal className="text-center">
-        <div className="bg-gradient-to-r from-blue-900/20 to-sky-900/20 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-gray-800 max-w-3xl mx-auto">
+        <div className="bg-gradient-to-r from-blue-900/20 to-sky-900/20 rounded-2xl p-6 sm:p-8 border border-gray-800 max-w-3xl mx-auto">
           <h2 className="font-display text-2xl font-bold mb-4">
             <span className="text-white">
               Have a role or project in mind?

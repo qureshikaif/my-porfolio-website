@@ -199,7 +199,7 @@ const CertificatesHome = () => {
           >
             <div className="relative h-full">
               {/* Certificate Card */}
-              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-5 lg:p-6 group-hover:border-gray-600 transition-all duration-300 h-full overflow-hidden">
+              <div className="relative bg-gray-900/50 border border-gray-800 rounded-2xl p-5 lg:p-6 group-hover:border-gray-600 transition-all duration-300 h-full overflow-hidden">
                 {/* Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">

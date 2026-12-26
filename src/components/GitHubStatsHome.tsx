@@ -120,7 +120,7 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
         {stats.map((stat, index) => (
           <Reveal key={stat.label} delay={index * 0.12}>
             <TiltCard className="group w-36 text-center sm:w-56">
-              <div className="relative">                <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-5 sm:p-8 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+              <div className="relative">                <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-5 sm:p-8 transition-colors duration-300 group-hover:border-gray-600">
                   <stat.icon
                     className={`mx-auto mb-3 h-10 w-10 sm:mb-4 sm:h-14 sm:w-14 ${stat.iconColor}`}
                   />
@@ -164,7 +164,7 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="relative h-full">
-                  <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/50 p-6 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/50 p-6 transition-colors duration-300 group-hover:border-gray-600">
 
                     <div className="mb-4 flex items-center justify-between">
                       <Github className="h-8 w-8 text-blue-400" />
@@ -212,7 +212,7 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
                 {lang.name}
               </div>
               <div className="relative flex-1">
-                <div className="h-5 overflow-hidden rounded-full border border-gray-700/50 bg-gray-800/60 backdrop-blur-sm">
+                <div className="h-5 overflow-hidden rounded-full border border-gray-700/50 bg-gray-800/60">
                   <motion.div
                     className={`relative h-full overflow-hidden rounded-full bg-gradient-to-r ${langColor(
                       lang.name

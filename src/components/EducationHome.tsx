@@ -59,7 +59,7 @@ const EducationHome = () => {
         <Reveal>
           <TiltCard className="group mb-8">
             <div className="relative">
-              <div className="relative overflow-hidden rounded-3xl border border-gray-800 bg-gray-900/50 p-6 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600 sm:p-8 lg:p-12">
+              <div className="relative overflow-hidden rounded-3xl border border-gray-800 bg-gray-900/50 p-6 transition-colors duration-300 group-hover:border-gray-600 sm:p-8 lg:p-12">
                 <IndexNumber n="01" />
 
 
@@ -69,7 +69,7 @@ const EducationHome = () => {
                     className="relative h-32 w-32 sm:h-40 sm:w-40 flex-shrink-0 lg:h-52 lg:w-52"
                     whileHover={{ rotate: -4, scale: 1.06 }}
                     transition={{ duration: 0.3 }}
-                  >                    <div className="relative flex h-full w-full items-center justify-center rounded-full border border-gray-700 bg-gray-800/50 p-8 backdrop-blur-sm">
+                  >                    <div className="relative flex h-full w-full items-center justify-center rounded-full border border-gray-700 bg-gray-800/50 p-8">
                       <Image
                         src={featured.image}
                         alt={`${featured.title} Logo`}
@@ -110,7 +110,7 @@ const EducationHome = () => {
             <Reveal key={education.title} delay={index * 0.12}>
               <TiltCard className="group h-full">
                 <div className="relative h-full">
-                  <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-gray-800 bg-gray-900/50 p-6 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600 sm:p-8">
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-gray-800 bg-gray-900/50 p-6 transition-colors duration-300 group-hover:border-gray-600 sm:p-8">
                     <IndexNumber n={`0${index + 2}`} />
 
 
@@ -119,7 +119,7 @@ const EducationHome = () => {
                         className="relative h-16 w-16 sm:h-20 sm:w-20 flex-shrink-0"
                         whileHover={{ rotate: 6, scale: 1.1 }}
                         transition={{ duration: 0.3 }}
-                      >                        <div className="relative flex h-full w-full items-center justify-center rounded-full border border-gray-700 bg-gray-800/50 p-3 backdrop-blur-sm">
+                      >                        <div className="relative flex h-full w-full items-center justify-center rounded-full border border-gray-700 bg-gray-800/50 p-3">
                           <Image
                             src={education.image}
                             alt={`${education.title} Logo`}

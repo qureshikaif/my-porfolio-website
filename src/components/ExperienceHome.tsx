@@ -121,7 +121,7 @@ const ExperienceHome = () => {
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-5 sm:p-7 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+                <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-5 sm:p-7 transition-colors duration-300 group-hover:border-gray-600">
                   <p className="mb-3 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs tracking-wider text-cyan-300/90">
                     {experience.date}
                   </p>

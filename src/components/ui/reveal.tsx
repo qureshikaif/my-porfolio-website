@@ -2,6 +2,11 @@
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 
+/**
+ * Fades, slides and unblurs its children into view. Animates `transform` as a
+ * whole (not x/y) so the browser can run it off the main thread. Avoid
+ * backdrop-blur inside: it is re-rendered on every frame of the animation.
+ */
 export const Reveal = ({
   children,
   className,
@@ -20,8 +25,14 @@ export const Reveal = ({
   return (
     <motion.div
       className={cn(className)}
-      initial={{ opacity: 0, y, x, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, x: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, transform: `translate(${x}px, ${y}px)`, filter: "blur(8px)" }}
+      whileInView={{
+        opacity: 1,
+        transform: "translate(0px, 0px)",
+        filter: "blur(0px)",
+        // drop the finished layer so it costs nothing while scrolling
+        transitionEnd: { filter: "none", transform: "none" },
+      }}
       viewport={{ once, margin: "-60px" }}
       transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
     >
