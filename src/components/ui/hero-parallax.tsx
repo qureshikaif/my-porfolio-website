@@ -9,7 +9,7 @@ import {
 } from "framer-motion";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import HeroClock from "@/components/HeroClock";
+import HeroGame from "@/components/HeroGame";
 
 export const HeroParallax = ({
   products,
@@ -113,7 +113,7 @@ export const Header = () => {
       ref={headerRef}
       className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 pt-32 pb-12 text-white"
     >
-      <HeroClock />
+      <HeroGame />
 
       <motion.div
         initial={{ opacity: 0 }}
