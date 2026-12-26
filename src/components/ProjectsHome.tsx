@@ -1,18 +1,24 @@
 "use client";
 import { motion } from "framer-motion";
-import { BackgroundGradient } from "./ui/background-gradient";
 import { SectionHeading } from "./ui/section-heading";
 import { Reveal } from "./ui/reveal";
 import { ExternalLink } from "lucide-react";
 import Image, { StaticImageData } from "next/image";
-import Pixpel from "@/../public/thumbnails/pixpel.png";
-import Summare_AI from "@/../public/thumbnails/summare-ai.png";
 import SF_Business from "@/../public/thumbnails/sf-business-solutions.png";
 import Nosh_NFT from "@/../public/thumbnails/nosh-nft.png";
 import ScriptMatix from "@/../public/thumbnails/script-matix.png";
 import TechNTech from "@/../public/thumbnails/tech-n-tech.png";
 import PixpelApp from "@/../public/thumbnails/pxipel-app.jpeg";
 import ADHD_Coach_App from "@/../public/thumbnails/adhd-coach-app.jpeg";
+import CarvaanSmartMatching from "@/../public/screenshots/carvaan/smart-matching.jpg";
+import CarvaanLandingHome from "@/../public/screenshots/carvaan-landing/home.jpg";
+import BeamPlanYourWeek from "@/../public/screenshots/beam-fitness/plan-your-week.jpg";
+import MuzzGenFeed from "@/../public/screenshots/muzzgen/feed.jpg";
+import CarvaanAdminDashboard from "@/../public/screenshots/carvaan-admin/dashboard.jpg";
+import Launchieve from "@/../public/thumbnails/launchieve.jpg";
+import KarachiDarbaar from "@/../public/thumbnails/karachi-darbaar.jpg";
+import PakBritish from "@/../public/thumbnails/pakbritish.jpg";
+import MHRM_Traders from "@/../public/thumbnails/mhrm-traders.jpg";
 import Link from "next/link";
 
 type CardProject = {
@@ -20,11 +26,11 @@ type CardProject = {
   title: string;
   techStack: string[];
   description: string;
-  link: string;
+  link?: string;
   color: string;
-  // Projects with a screenshot + full case study get a detail page.
-  // Resume-sourced projects without one just link straight out.
   banner?: StaticImageData;
+  // Only projects with a full case study get a detail page.
+  hasDetails?: boolean;
   images?: StaticImageData[];
   startDate?: string;
   endDate?: string;
@@ -33,63 +39,79 @@ type CardProject = {
 
 const webprojects: CardProject[] = [
   {
-    id: "pixpel-web",
-    banner: Pixpel,
-    title: "Pixpel.io - Web",
-    techStack: ["React", "Next.js", "TypeScript", "Node.js", "Blockchain"],
+    id: "pak-british",
+    banner: PakBritish,
+    title: "Pak British",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Turborepo"],
     description:
-      "Pixpel.io is a cutting-edge Web3 gaming and cryptocurrency platform that revolutionizes the gaming experience by integrating blockchain technology. At Pixpel.io, players can immerse themselves in a variety of innovative games, earn rewards in cryptocurrency, and participate in a decentralized gaming ecosystem. The platform offers seamless, secure transactions and empowers gamers with true ownership of in-game assets. Join Pixpel.io today to explore the future of gaming and cryptocurrency, where entertainment and digital finance converge.",
-    link: "https://home.pixpel.io",
-    images: [Pixpel, Pixpel, Pixpel, Pixpel, Pixpel],
-    startDate: "January 2023",
-    endDate: "June 2023",
-    organization: "Pixpel Inc.",
-    color: "from-purple-500 to-pink-500",
+      "The website of an education and consultancy group founded in 1997. A Turborepo monorepo holds the main site and its division sites, with shared UI and brand packages and enquiry forms validated with Zod and sent through Resend.",
+    link: "https://www.pakbritish.org",
+    color: "from-blue-500 to-blue-600",
   },
   {
-    id: "summare-ai",
-    banner: Summare_AI,
-    title: "Summare-AI",
-    techStack: ["Next.js", "React", "Next UI"],
+    id: "carvaan-landing",
+    hasDetails: true,
+    banner: CarvaanLandingHome,
+    title: "Carvaan",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     description:
-      "SummareAI is an AI-powered web article summarizer that I had the opportunity to work on. The primary goal of this project was to transition the existing website from React to Next.js to enhance SEO performance. I was responsible for rebuilding the website from scratch using Next.js and the Next UI library.",
-    link: "https://summare.ai",
-    images: [Summare_AI, Summare_AI, Summare_AI, Summare_AI, Summare_AI],
-    startDate: "February 2022",
-    endDate: "August 2022",
-    organization: "Summare AI",
-    color: "from-blue-500 to-cyan-500",
+      "The landing page for Carvaan, a student carpooling app. Presents the app's features and screenshots, answers common questions, and collects waitlist sign-ups.",
+    link: "https://carvaan-three.vercel.app",
+    color: "from-blue-500 to-blue-600",
+  },
+  {
+    id: "carvaan-admin",
+    hasDetails: true,
+    banner: CarvaanAdminDashboard,
+    title: "Carvaan Admin",
+    techStack: ["Next.js", "TypeScript", "TanStack Table", "Recharts"],
+    description:
+      "The admin panel for Carvaan, a student carpooling app. Admins review driver and student verifications, manage users, vehicles, and rides, and track platform activity.",
+    link: "https://carvaan-admin.vercel.app",
+    color: "from-blue-500 to-blue-600",
+  },
+  {
+    id: "karachi-darbaar",
+    banner: KarachiDarbaar,
+    title: "Karachi Darbaar",
+    techStack: ["Next.js", "React", "Tailwind CSS"],
+    description:
+      "A website for a halal restaurant in Spring, Texas, with a menu, top sellers, deals, customer reviews, and pick-up and Uber Eats ordering options.",
+    link: "https://karachi-darbaar-ui.vercel.app",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "sf-business",
+    hasDetails: true,
     banner: SF_Business,
     title: "SF Business Solutions",
     techStack: ["Next.js", "App Router", "Shadcn UI"],
     description:
-      "SF Business Solutions is a website built with Next.js using App Router and Shadcn UI library for a business. The frontend is currently deployed on Vercel for development purposes. This website is currently under development.",
+      "A website for a consultancy offering taxation, finance, and accounting services, built with Next.js 14 (App Router) and Shadcn UI.",
     link: "https://sfbusinesssolutions.com",
     images: [SF_Business, SF_Business, SF_Business, SF_Business, SF_Business],
-    startDate: "March 2023",
-    endDate: "Ongoing",
+    startDate: "February 2024",
+    endDate: "June 2024",
     organization: "SF Business Solutions",
-    color: "from-green-500 to-emerald-500",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "nosh-nft",
+    hasDetails: true,
     banner: Nosh_NFT,
     title: "Nosh NFT",
-    techStack: ["React", "Next.js", "Blockchain", "NFT"],
+    techStack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Solidity", "AWS"],
     description:
-      "NoshNFT is a cutting-edge NFT marketplace built with a modern tech stack to provide a seamless experience for buying and selling NFTs The platform is designed with a focus on performance, scalability, and security.",
-    link: "https://noshnft.com",
-    images: [Nosh_NFT, Nosh_NFT, Nosh_NFT, Nosh_NFT, Nosh_NFT],
-    startDate: "May 2021",
-    endDate: "December 2021",
-    organization: "Nosh Ltd.",
-    color: "from-orange-500 to-red-500",
+      "An NFT marketplace for buying and selling NFTs, with a Next.js front end, a Node.js and Express back end, a PostgreSQL database, and a Solidity smart contract. Hosted on AWS EC2 and RDS.",
+    link: "https://noshnft.vercel.app",
+    startDate: "August 2023",
+    endDate: "October 2023",
+    organization: "Cubicus.io",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "script-matix",
+    hasDetails: true,
     banner: ScriptMatix,
     title: "ScriptMatix",
     techStack: ["React", "Next.js", "Blockchain", "NFT"],
@@ -100,45 +122,59 @@ const webprojects: CardProject[] = [
     startDate: "July 2021",
     endDate: "February 2022",
     organization: "ScriptMatix Inc.",
-    color: "from-yellow-500 to-orange-500",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "tech-n-tech",
+    hasDetails: true,
     banner: TechNTech,
     title: "TechNTech",
-    techStack: ["React", "Next.js", "Node.js", "E-commerce"],
+    techStack: ["HTML5", "CSS3"],
     description:
-      "Techntech is a premier e-commerce platform dedicated to the buying and selling of laptops. Techntech offers a vast selection of the latest laptops from top brands, catering to both individual consumers and businesses. A user-friendly interface, competitive pricing, and comprehensive product information make it easy for customers to find the perfect laptop to meet their needs.",
+      "The front end of an online store for laptops and computer accessories, built with HTML5 and CSS3, using Flexbox layouts and hover animations.",
     link: "https://techntech.netlify.app",
-    images: [TechNTech, TechNTech, TechNTech, TechNTech, TechNTech],
-    startDate: "April 2022",
-    endDate: "October 2022",
-    organization: "TechNTech Co.",
-    color: "from-indigo-500 to-purple-500",
+    startDate: "December 2022",
+    endDate: "September 2023",
+    organization: "Personal Project",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "launchieve",
+    banner: Launchieve,
     title: "Launchieve",
-    techStack: ["Next.js", "Framer Motion", "Calendly"],
+    techStack: ["Next.js", "Tailwind CSS", "Framer Motion", "Calendly"],
     description:
-      "A marketing website built and deployed with Next.js, featuring scroll and UI animations powered by Framer Motion, Calendly appointment scheduling, and responsive, reusable page sections.",
+      "A platform that helps founders turn AI-generated prototypes into production-ready products. Built with Next.js, Tailwind CSS, and Framer Motion animations, with Calendly appointment scheduling.",
     link: "https://launchieve.com",
-    color: "from-fuchsia-500 to-purple-500",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "mhrm-traders",
+    banner: MHRM_Traders,
     title: "MHRM Traders",
     techStack: ["Next.js", "Supabase", "Vercel"],
     description:
       "A business website built with Next.js and deployed on Vercel, backed by Supabase for data storage, with a custom admin dashboard to manage products and site content.",
     link: "https://mhrm-traders.vercel.app",
-    color: "from-emerald-500 to-teal-500",
+    color: "from-blue-500 to-blue-600",
   },
 ];
 
 const mobileprojects: CardProject[] = [
   {
+    id: "carvaan",
+    hasDetails: true,
+    banner: CarvaanSmartMatching,
+    link: "https://carvaan-three.vercel.app",
+    title: "Carvaan",
+    techStack: ["Express.js", "Scikit-Learn", "EasyOCR", "Mapbox", "Docker"],
+    description:
+      "A smart carpooling platform for university students, built as a final year project. Matches riders with DBSCAN clustering, with student verification, live GPS tracking, group chat, and automatic fare splitting.",
+    color: "from-blue-500 to-blue-600",
+  },
+  {
     id: "pixpel-app",
+    hasDetails: true,
     banner: PixpelApp,
     title: "Pixpel.io - App",
     techStack: ["React Native", "Blockchain", "Web3"],
@@ -149,10 +185,11 @@ const mobileprojects: CardProject[] = [
     startDate: "January 2024",
     endDate: "June 2024",
     organization: "Pixpel Inc.",
-    color: "from-purple-500 to-pink-500",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "adhd-coach-app",
+    hasDetails: true,
     banner: ADHD_Coach_App,
     title: "ADHD Coach",
     techStack: ["React Native", "Node.js"],
@@ -169,59 +206,51 @@ const mobileprojects: CardProject[] = [
     startDate: "February 2023",
     endDate: "August 2023",
     organization: "ADHD Coach Inc.",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "beam-fitness",
+    hasDetails: true,
+    banner: BeamPlanYourWeek,
     title: "Beam Fitness",
     techStack: ["React Native", "Expo", "TanStack Query"],
     description:
-      "A cross-platform fitness app built with Expo, Gorhom Bottom Sheets, and React Hook Form. Published and maintained on both the Google Play Store and Apple App Store.",
+      "A fitness platform where instructors build personalized workout classes from an exercise library, with premium content through subscriptions. Published on both Google Play and the Apple App Store.",
     link: "https://play.google.com/store/apps/details?id=com.beamfitness.app",
-    color: "from-orange-500 to-red-500",
+    color: "from-blue-500 to-blue-600",
   },
   {
     id: "muzzgen",
+    hasDetails: true,
+    banner: MuzzGenFeed,
     title: "MuzzGen",
-    techStack: ["React Native", "Expo", "Unistyles"],
+    techStack: ["React Native", "Expo", "Unistyles", "TanStack Query"],
     description:
-      "A social networking app for Muslims built with React Native and Expo, styled with Unistyles. Features anonymous posting, an AI Islamic assistant, prayer times, and a Hijri calendar.",
+      "A faith-centered social networking app for Muslim youth, with an AI-powered Islamic assistant, location-based prayer reminders, a Hijri calendar, and real-time notifications.",
     link: "https://play.google.com/store/apps/details?id=com.MuzzGen&hl=en",
-    color: "from-green-500 to-emerald-500",
+    color: "from-blue-500 to-blue-600",
   },
 ];
 
-const initials = (title: string) => {
-  const words = title.trim().split(/\s+/);
-  return (
-    words.length > 1
-      ? words.map((w) => w[0]).join("")
-      : title.slice(0, 2)
-  )
-    .toUpperCase()
-    .slice(0, 3);
+const linkLabel = (link: string) => {
+  if (link.includes("github.com")) return "View Code";
+  if (link.includes("play.google.com")) return "View App";
+  return "Visit Site";
 };
 
 // Branded placeholder for projects that have no screenshot yet.
 const BannerFallback = ({
   title,
-  color,
   className,
 }: {
   title: string;
-  color: string;
   className?: string;
 }) => (
   <div
-    className={`relative flex w-full items-center justify-center overflow-hidden bg-gradient-to-br ${color} ${className}`}
+    className={`relative flex w-full items-center justify-center overflow-hidden bg-gray-800 ${className}`}
   >
-    <div className="absolute inset-0 bg-[#0e191e]/55" />
-    <div className="bg-grid absolute inset-0 opacity-50" />
-    <span className="absolute left-3 top-2 font-mono text-xs text-white/70">
-      {"</>"}
-    </span>
-    <span className="relative font-display text-5xl font-extrabold tracking-tight text-white drop-shadow-lg">
-      {initials(title)}
+    <span className="relative px-4 text-center font-display text-3xl font-bold tracking-tight text-white drop-shadow-lg">
+      {title}
     </span>
   </div>
 );
@@ -244,31 +273,24 @@ const ProjectsHome = () => {
       className="bg-[#0e191e] py-24 px-8 lg:px-24 text-white overflow-hidden relative"
     >
       <SectionHeading
-        index="02"
-        kicker="Things I've built"
         title="Featured"
         accent="Projects"
       />
 
       {/* Web Apps Section */}
-      <SubHeading label="🌐 Web Applications" />
+      <SubHeading label="Web Applications" />
 
       <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
         {webprojects.map((project, index) => (
           <Reveal key={project.id} delay={(index % 3) * 0.1} className="h-full">
           <motion.div
             className="project-card group h-full"
-            whileHover={{ scale: 1.03, y: -10 }}
+            whileHover={{ y: -4 }}
             transition={{ duration: 0.3 }}
           >
             <div className="relative">
-              {/* Gradient background */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${project.color} opacity-5 rounded-2xl blur-xl`}
-              />
-
               {/* Project Card */}
-              <BackgroundGradient className="bg-[#0e191e] text-white p-0 dark:bg-zinc-900">
+              <div className="overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/50 text-white transition-colors duration-300 group-hover:border-gray-600">
                 <div className="relative overflow-hidden">
                   {project.banner ? (
                     <Image
@@ -281,7 +303,6 @@ const ProjectsHome = () => {
                   ) : (
                     <BannerFallback
                       title={project.title}
-                      color={project.color}
                       className="h-48 transition-transform duration-300 group-hover:scale-110"
                     />
                   )}
@@ -319,24 +340,26 @@ const ProjectsHome = () => {
 
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    {project.banner && (
+                    {project.hasDetails && (
                       <Link
                         href={`/project/${project.id}`}
-                        className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 text-center"
+                        className="flex-1 bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-500 transition-all duration-300 text-center"
                       >
                         Learn More
                       </Link>
                     )}
-                    <Link
-                      href={project.link}
-                      target="_blank"
-                      className="flex-1 bg-gray-800 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-gray-700 transition-all duration-300 text-center"
-                    >
-                      Visit Site
-                    </Link>
+                    {project.link && (
+                      <Link
+                        href={project.link}
+                        target="_blank"
+                        className="flex-1 bg-gray-800 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-gray-700 transition-all duration-300 text-center"
+                      >
+                        Visit Site
+                      </Link>
+                    )}
                   </div>
                 </div>
-              </BackgroundGradient>
+              </div>
             </div>
           </motion.div>
           </Reveal>
@@ -344,24 +367,19 @@ const ProjectsHome = () => {
       </div>
 
       {/* Mobile Apps Section */}
-      <SubHeading label="📱 Mobile Applications" />
+      <SubHeading label="Mobile Applications" />
 
-      <div className="mobile-projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="mobile-projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {mobileprojects.map((project, index) => (
           <Reveal key={project.id} delay={index * 0.1} className="h-full">
           <motion.div
             className="mobile-project-card group h-full"
-            whileHover={{ scale: 1.03, y: -10 }}
+            whileHover={{ y: -4 }}
             transition={{ duration: 0.3 }}
           >
             <div className="relative">
-              {/* Gradient background */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${project.color} opacity-5 rounded-2xl blur-xl`}
-              />
-
               {/* Mobile Project Card */}
-              <BackgroundGradient className="bg-[#0e191e] rounded-2xl text-white max-w-sm p-0 dark:bg-zinc-900 overflow-hidden">
+              <div className="overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/50 text-white transition-colors duration-300 group-hover:border-gray-600">
                 <div className="relative overflow-hidden rounded-t-2xl">
                   {project.banner ? (
                     <Image
@@ -369,12 +387,11 @@ const ProjectsHome = () => {
                       alt={project.title}
                       height="400"
                       width="300"
-                      className="object-cover w-full h-64 group-hover:scale-110 transition-transform duration-300"
+                      className="object-cover object-top w-full h-64 group-hover:scale-110 transition-transform duration-300"
                     />
                   ) : (
                     <BannerFallback
                       title={project.title}
-                      color={project.color}
                       className="h-64 transition-transform duration-300 group-hover:scale-110"
                     />
                   )}
@@ -412,34 +429,32 @@ const ProjectsHome = () => {
 
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    {project.banner && (
+                    {project.hasDetails && (
                       <Link
                         href={`/project/${project.id}`}
-                        className="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 text-center"
+                        className="flex-1 bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-500 transition-all duration-300 text-center"
                       >
                         Learn More
                       </Link>
                     )}
-                    <Link
-                      href={project.link}
-                      target="_blank"
-                      className="flex-1 bg-gray-800 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-gray-700 transition-all duration-300 text-center"
-                    >
-                      {project.banner ? "View Code" : "View App"}
-                    </Link>
+                    {project.link && (
+                      <Link
+                        href={project.link}
+                        target="_blank"
+                        className="flex-1 bg-gray-800 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-gray-700 transition-all duration-300 text-center"
+                      >
+                        {linkLabel(project.link)}
+                      </Link>
+                    )}
                   </div>
                 </div>
-              </BackgroundGradient>
+              </div>
             </div>
           </motion.div>
           </Reveal>
         ))}
       </div>
 
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-20 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-500/5 rounded-full blur-3xl animate-pulse delay-2000" />
     </div>
   );
 };

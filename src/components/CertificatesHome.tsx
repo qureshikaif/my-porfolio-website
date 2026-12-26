@@ -5,73 +5,152 @@ import { Award, Calendar, Verified } from "lucide-react";
 import { SectionHeading } from "./ui/section-heading";
 import { Reveal } from "./ui/reveal";
 
-const certificates = [
+type Certificate = {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  credentialId?: string;
+  category: string;
+  color: string;
+  level: string;
+  skills: string[];
+  description: string;
+  verified: boolean;
+  link?: string;
+};
+
+const certificates: Certificate[] = [
   {
     id: "google-project-management",
-    title: "Google Project Management Certificate",
-    issuer: "Coursera",
-    issueDate: "March 2024",
-    credentialId: "GOOGLE-PM-2024-001",
+    title: "Google Project Management Professional Certificate",
+    issuer: "Google",
+    issueDate: "December 2024",
+    credentialId: "LW026CYHFNM1",
     category: "Project Management",
-    color: "from-yellow-500 to-red-500",
+    color: "from-blue-500 to-blue-600",
     level: "Professional",
-    skills: ["Project Management", "Agile", "Scrum", "Stakeholder Management"],
+    skills: ["Project Management", "Agile Project Management"],
     description:
-      "Comprehensive program covering project planning, execution, Agile methodologies, and effective team leadership.",
+      "Professional certificate covering project planning, execution, and Agile project management.",
     verified: true,
-    link: "#",
+    link: "https://coursera.org/verify/professional-cert/LW026CYHFNM1",
+  },
+  {
+    id: "meta-intro-front-end",
+    title: "Introduction to Front-End Development",
+    issuer: "Meta",
+    issueDate: "August 2023",
+    credentialId: "FYDQ4CYEZ6GT",
+    category: "Frontend Development",
+    color: "from-blue-500 to-blue-600",
+    level: "Foundational",
+    skills: ["JavaScript"],
+    description:
+      "Introductory course on front-end web development by Meta.",
+    verified: true,
+    link: "https://www.coursera.org/account/accomplishments/verify/FYDQ4CYEZ6GT",
   },
   {
     id: "mlh-web-designing",
-    title: "Web Designing",
-    issuer: "Malaysian Learning Hub (MLH)",
-    issueDate: "January 2024",
-    credentialId: "MLH-WEB-2024-007",
+    title: "CIT (Web Designing)",
+    issuer: "Malaysian Learning Hub",
+    issueDate: "November 2020",
     category: "Frontend Development",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-blue-500 to-blue-600",
     level: "Intermediate",
-    skills: ["HTML", "CSS", "Responsive Design", "UI Fundamentals"],
+    skills: ["HTML5", "CSS", "jQuery", "PHP"],
     description:
-      "Hands-on program covering web design principles, responsive layouts, and modern UI practices.",
+      "Certificate in information technology focused on web designing.",
     verified: true,
-    link: "#",
+    link: "https://drive.google.com/file/d/1AK_re7r0VUxKixzOSGxZsxl6J-8vPaWb/view?usp=sharing",
   },
   {
-    id: "meta-frontend-web-development",
-    title: "Meta Front-End Developer Certificate",
-    issuer: "Coursera",
-    issueDate: "November 2023",
-    credentialId: "META-FED-2023-156",
+    id: "sololearn-html",
+    title: "Theoretical Understanding of HTML",
+    issuer: "Sololearn",
+    issueDate: "September 2020",
     category: "Frontend Development",
-    color: "from-blue-600 to-indigo-600",
-    level: "Professional",
-    skills: ["React", "JavaScript", "HTML", "CSS", "UX Principles"],
-    description:
-      "Professional certificate covering modern front-end development with React, JavaScript, and responsive design.",
-    verified: true,
-    link: "#",
-  },
-  {
-    id: "sololearn-html-css-js",
-    title: "HTML, CSS & JavaScript",
-    issuer: "SoloLearn",
-    issueDate: "September 2023",
-    credentialId: "SOLO-WEB-2023-089",
-    category: "Frontend Development",
-    color: "from-orange-500 to-pink-500",
+    color: "from-blue-500 to-blue-600",
     level: "Foundational",
-    skills: ["HTML", "CSS", "JavaScript", "DOM"],
+    skills: ["HTML", "HTML5"],
     description:
-      "Foundational web development certification covering HTML, CSS, and JavaScript essentials.",
+      "Foundational certification covering HTML essentials.",
     verified: true,
-    link: "#",
+  },
+  {
+    id: "sololearn-css",
+    title: "Theoretical Understanding of CSS",
+    issuer: "Sololearn",
+    issueDate: "September 2020",
+    category: "Frontend Development",
+    color: "from-blue-500 to-blue-600",
+    level: "Foundational",
+    skills: ["CSS"],
+    description:
+      "Foundational certification covering CSS essentials.",
+    verified: true,
+  },
+  {
+    id: "aptech-c",
+    title: "Elementary Programming with C",
+    issuer: "Aptech",
+    issueDate: "November 2018",
+    category: "Programming",
+    color: "from-blue-500 to-blue-600",
+    level: "Foundational",
+    skills: ["C"],
+    description:
+      "Introductory programming course in the C language.",
+    verified: true,
+  },
+  {
+    id: "sgtdp-hackathon",
+    title: "3rd Place - SGTDP Hackathon 2026",
+    issuer: "Sofstica Solutions",
+    issueDate: "2026",
+    category: "Achievements",
+    color: "from-blue-500 to-blue-600",
+    level: "Award",
+    skills: ["AI", "DNS Security", "Teamwork"],
+    description:
+      "Built DNS Exfiltration Triage Console, an AI-powered DNS security intelligence tool, in 48 hours with a teammate.",
+    verified: false,
+  },
+  {
+    id: "code-in-the-dark",
+    title: "1st Place - Code in the Dark",
+    issuer: "BUCIS, Bahria University",
+    issueDate: "December 2024",
+    category: "Achievements",
+    color: "from-blue-500 to-blue-600",
+    level: "Award",
+    skills: ["HTML", "CSS"],
+    description:
+      "Recreated a user interface from a reference design without previewing the output, at SuperComp 2024.",
+    verified: false,
+  },
+  {
+    id: "coders-clash",
+    title: "Top 10 - Coder's Clash",
+    issuer: "BUCIS, Bahria University",
+    issueDate: "May 2024",
+    category: "Achievements",
+    color: "from-blue-500 to-blue-600",
+    level: "Award",
+    skills: ["Algorithms", "Problem Solving"],
+    description:
+      "Solved timed algorithmic challenges on HackerRank in a speed programming competition.",
+    verified: false,
   },
 ];
 
 const categories = [
   { name: "All", color: "from-gray-500 to-gray-700" },
-  { name: "Project Management", color: "from-yellow-500 to-red-500" },
-  { name: "Frontend Development", color: "from-blue-500 to-cyan-500" },
+  { name: "Project Management", color: "from-blue-500 to-blue-600" },
+  { name: "Frontend Development", color: "from-blue-500 to-blue-600" },
+  { name: "Programming", color: "from-blue-500 to-blue-600" },
+  { name: "Achievements", color: "from-blue-500 to-blue-600" },
 ];
 
 const CertificatesHome = () => {
@@ -82,41 +161,9 @@ const CertificatesHome = () => {
       ? certificates
       : certificates.filter((cert) => cert.category === selectedCategory);
 
-  const getLevelColor = (level: string) => {
-    switch (level) {
-      case "Foundational":
-        return "text-gray-300";
-      case "Intermediate":
-        return "text-gray-300";
-      case "Professional":
-        return "text-gray-300";
-      case "Advanced":
-        return "text-gray-300";
-      case "Expert":
-        return "text-gray-300";
-      default:
-        return "text-gray-400";
-    }
-  };
-
-  const getLevelIcon = (level: string) => {
-    switch (level) {
-      case "Expert":
-        return "⭐⭐⭐";
-      case "Advanced":
-        return "⭐⭐";
-      case "Professional":
-        return "⭐";
-      default:
-        return "📋";
-    }
-  };
-
   return (
     <div className="bg-[#0a1114] py-24 px-8 lg:px-24 text-white overflow-hidden relative">
       <SectionHeading
-        index="07"
-        kicker="Proof of work"
         title="Certifications &"
         accent="Achievements"
       />
@@ -126,7 +173,7 @@ const CertificatesHome = () => {
         {categories.map((category) => (
           <motion.button
             key={category.name}
-            className={`filter-button px-6 py-2.5 rounded-full border font-mono text-sm uppercase tracking-wider transition-all duration-300 ${
+            className={`filter-button px-6 py-2.5 rounded-full border text-sm uppercase tracking-wider transition-all duration-300 ${
               selectedCategory === category.name
                 ? `bg-gradient-to-r ${category.color} text-white border-transparent shadow-lg`
                 : "border-gray-700 text-gray-300 hover:border-cyan-400/50 hover:text-white"
@@ -151,15 +198,8 @@ const CertificatesHome = () => {
             layout
           >
             <div className="relative h-full">
-              {/* Gradient background */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${certificate.color} opacity-5 rounded-2xl blur-xl group-hover:opacity-15 transition-opacity`}
-              />
-
               {/* Certificate Card */}
               <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 group-hover:border-gray-600 transition-all duration-300 h-full overflow-hidden">
-                {/* shine sweep */}
-                <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 {/* Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -170,15 +210,8 @@ const CertificatesHome = () => {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span
-                          className={`text-sm font-medium ${getLevelColor(
-                            certificate.level
-                          )}`}
-                        >
+                        <span className="text-sm font-medium text-gray-300">
                           {certificate.level}
-                        </span>
-                        <span className="text-lg">
-                          {getLevelIcon(certificate.level)}
                         </span>
                       </div>
                       <span className="text-xs text-gray-400 uppercase tracking-wide">
@@ -189,7 +222,7 @@ const CertificatesHome = () => {
 
                   {certificate.verified && (
                     <motion.div
-                      className="flex items-center gap-1 text-green-400"
+                      className="flex items-center gap-1 text-blue-400"
                       whileHover={{ scale: 1.1 }}
                     >
                       <Verified className="size-4" />
@@ -234,14 +267,26 @@ const CertificatesHome = () => {
                     <Calendar className="size-3" />
                     <span>{certificate.issueDate}</span>
                   </div>
+                  {certificate.link && (
+                    <a
+                      href={certificate.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-cyan-300 hover:text-white"
+                    >
+                      View credential
+                    </a>
+                  )}
                 </div>
 
                 {/* Credential ID */}
-                <div className="mt-3 pt-3 border-t border-gray-800">
-                  <p className="font-mono text-xs text-gray-500">
-                    ID: {certificate.credentialId}
-                  </p>
-                </div>
+                {certificate.credentialId && (
+                  <div className="mt-3 pt-3 border-t border-gray-800">
+                    <p className="text-xs text-gray-500">
+                      ID: {certificate.credentialId}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
@@ -251,9 +296,6 @@ const CertificatesHome = () => {
 
 
 
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-20 w-64 h-64 bg-yellow-500/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-20 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
     </div>
   );
 };

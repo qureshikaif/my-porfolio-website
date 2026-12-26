@@ -15,11 +15,34 @@ import {
   FileText,
 } from "lucide-react";
 import SF_Business_Solutions from "@/../public/thumbnails/sf-business-solutions.png";
-import Summare_AI from "@/../public/thumbnails/summare-ai.png";
 import Nosh_NFT from "@/../public/thumbnails/nosh-nft.png";
 import Tech_N_Tech from "@/../public/thumbnails/tech-n-tech.png";
+import Launchieve from "@/../public/thumbnails/launchieve.jpg";
+import PakBritish from "@/../public/thumbnails/pakbritish.jpg";
+import MHRM_Traders from "@/../public/thumbnails/mhrm-traders.jpg";
 
 const projects = [
+  {
+    title: "Pak British",
+    href: "https://www.pakbritish.org",
+    src: PakBritish,
+    description: "Website for an education and consultancy group",
+    tech: ["Next.js", "TypeScript", "Turborepo"],
+  },
+  {
+    title: "Launchieve",
+    href: "https://launchieve.com",
+    src: Launchieve,
+    description: "Platform that turns AI-built prototypes into finished products",
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+  },
+  {
+    title: "MHRM Traders",
+    href: "https://mhrm-traders.vercel.app",
+    src: MHRM_Traders,
+    description: "Electronics and appliances store with an admin dashboard",
+    tech: ["Next.js", "Supabase", "Vercel"],
+  },
   {
     title: "SF Business Solutions",
     href: "https://sfbusinesssolutions.com",
@@ -28,26 +51,18 @@ const projects = [
     tech: ["Next.js", "TypeScript", "Shadcn UI"],
   },
   {
-    title: "Summare AI",
-    href: "https://www.summare.ai",
-    src: Summare_AI,
-    description:
-      "AI-powered web article summarizer with enhanced SEO performance",
-    tech: ["Next.js", "AI", "Next UI"],
-  },
-  {
     title: "Nosh NFT",
-    href: "https://noshnft.com",
+    href: "https://noshnft.vercel.app",
     src: Nosh_NFT,
-    description: "Cutting-edge NFT marketplace with modern tech stack",
-    tech: ["React", "Blockchain", "Web3"],
+    description: "NFT marketplace with a Solidity smart contract",
+    tech: ["Next.js", "Node.js", "Solidity"],
   },
   {
     title: "TechNTech",
     href: "https://techntech.netlify.app",
     src: Tech_N_Tech,
-    description: "Premier e-commerce platform for laptop buying and selling",
-    tech: ["HTML", "CSS", "JavaScript"],
+    description: "Front end of an online laptop store",
+    tech: ["HTML5", "CSS3"],
   },
 ];
 
@@ -60,7 +75,7 @@ const socialLinks = [
   },
   {
     name: "LinkedIn",
-    url: "https://linkedin.com/in/kaif-qureshi-087ab6259",
+    url: "https://www.linkedin.com/in/mohammad-kaif-qureshi-77052a1a5/",
     icon: Linkedin,
     color: "hover:text-blue-400",
   },
@@ -140,11 +155,11 @@ const Navbar = () => {
                   <div className="absolute inset-0 bg-white/10 rounded-full blur-sm group-hover:bg-white/20 transition-all duration-300" />
                   <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white/20 group-hover:border-white/30 transition-all duration-300">
                     <Image
-                      src="/my-image.png"
+                      src="/profile.jpg"
                       alt="Mohammad Kaif Qureshi"
                       width={50}
                       height={50}
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                 </div>
@@ -211,7 +226,7 @@ const Navbar = () => {
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
                         transition={{ duration: 0.3, ease: "easeOut" }}
                       >
-                        <div className="bg-black/70 backdrop-blur-2xl border border-white/30 rounded-2xl p-4 shadow-2xl">
+                        <div className="max-h-[calc(100vh-7rem)] overflow-y-auto bg-black/70 backdrop-blur-2xl border border-white/30 rounded-2xl p-4 shadow-2xl">
                           <div className="grid grid-cols-1 gap-3">
                             {projects.map((project, index) => (
                               <motion.a
@@ -336,7 +351,7 @@ const Navbar = () => {
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="px-6 py-6 space-y-6">
+                <div className="max-h-[calc(100vh-7rem)] overflow-y-auto px-6 py-6 space-y-6">
                   {/* Mobile Navigation Items */}
                   <div className="space-y-4">
                     {navItems.map((item, index) => (
@@ -370,7 +385,7 @@ const Navbar = () => {
                         <span className="font-medium text-base">Projects</span>
                       </div>
                       <div className="ml-8 space-y-3">
-                        {projects.slice(0, 4).map((project, index) => (
+                        {projects.map((project, index) => (
                           <motion.a
                             key={project.title}
                             href={project.href}

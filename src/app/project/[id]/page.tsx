@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { gsap } from "gsap";
@@ -12,12 +12,35 @@ import {
   Code,
   Lightbulb,
 } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Pixpel from "@/../public/thumbnails/pixpel.png";
-import Summare_AI from "@/../public/thumbnails/summare-ai.png";
 import SF_Business from "@/../public/thumbnails/sf-business-solutions.png";
 import Nosh_NFT from "@/../public/thumbnails/nosh-nft.png";
+import CarvaanSmartMatching from "@/../public/screenshots/carvaan/smart-matching.jpg";
+import CarvaanLiveTracking from "@/../public/screenshots/carvaan/live-tracking.jpg";
+import CarvaanSchedule from "@/../public/screenshots/carvaan/schedule.jpg";
+import CarvaanDriveAndEarn from "@/../public/screenshots/carvaan/drive-and-earn.jpg";
+import CarvaanGroupChat from "@/../public/screenshots/carvaan/group-chat.jpg";
+import CarvaanTrustedCommunity from "@/../public/screenshots/carvaan/trusted-community.jpg";
+import CarvaanLandingHome from "@/../public/screenshots/carvaan-landing/home.jpg";
+import CarvaanLandingFeatures from "@/../public/screenshots/carvaan-landing/features.jpg";
+import CarvaanLandingGroupChat from "@/../public/screenshots/carvaan-landing/group-chat.jpg";
+import CarvaanLandingHowItWorks from "@/../public/screenshots/carvaan-landing/how-it-works.jpg";
+import BeamPlanYourWeek from "@/../public/screenshots/beam-fitness/plan-your-week.jpg";
+import BeamStartClass from "@/../public/screenshots/beam-fitness/start-class.jpg";
+import BeamClassLibrary from "@/../public/screenshots/beam-fitness/class-library.jpg";
+import BeamExerciseLibrary from "@/../public/screenshots/beam-fitness/exercise-library.jpg";
+import BeamOnboarding from "@/../public/screenshots/beam-fitness/onboarding.jpg";
+import MuzzGenFeed from "@/../public/screenshots/muzzgen/feed.jpg";
+import MuzzGenDashboard from "@/../public/screenshots/muzzgen/dashboard.jpg";
+import MuzzGenHijriCalendar from "@/../public/screenshots/muzzgen/hijri-calendar.jpg";
+import MuzzGenMyPosts from "@/../public/screenshots/muzzgen/my-posts.jpg";
+import MuzzGenLogin from "@/../public/screenshots/muzzgen/login.jpg";
+import CarvaanAdminDashboard from "@/../public/screenshots/carvaan-admin/dashboard.jpg";
+import CarvaanAdminAnalytics from "@/../public/screenshots/carvaan-admin/analytics.jpg";
+import CarvaanAdminUsers from "@/../public/screenshots/carvaan-admin/users.jpg";
+import CarvaanAdminRides from "@/../public/screenshots/carvaan-admin/rides.jpg";
+import CarvaanAdminDriverApprovals from "@/../public/screenshots/carvaan-admin/driver-approvals.jpg";
 import ScriptMatix from "@/../public/thumbnails/script-matix.png";
 import TechNTech from "@/../public/thumbnails/tech-n-tech.png";
 import PixpelApp from "@/../public/thumbnails/pxipel-app.jpeg";
@@ -26,75 +49,6 @@ import ADHD_Coach_App from "@/../public/thumbnails/adhd-coach-app.jpeg";
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
-  {
-    id: "pixpel-web",
-    banner: Pixpel,
-    title: "Pixpel.io - Web Platform",
-    type: "web",
-    techStack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "Blockchain",
-      "Solidity",
-      "Web3.js",
-      "PostgreSQL",
-    ],
-    description:
-      "Pixpel.io is a cutting-edge Web3 gaming and cryptocurrency platform that revolutionizes the gaming experience by integrating blockchain technology. At Pixpel.io, players can immerse themselves in a variety of innovative games, earn rewards in cryptocurrency, and participate in a decentralized gaming ecosystem.",
-    fullDescription:
-      "Pixpel.io represents the next generation of gaming platforms, seamlessly blending traditional gaming mechanics with blockchain technology. The platform offers a comprehensive ecosystem where players can engage in various games, earn cryptocurrency rewards, and truly own their in-game assets through NFT integration. Our team developed a robust architecture that ensures secure transactions, scalable gameplay, and an intuitive user experience that appeals to both crypto enthusiasts and traditional gamers.",
-    link: "https://home.pixpel.io",
-    images: [Pixpel, Pixpel, Pixpel, Pixpel, Pixpel],
-    startDate: "January 2023",
-    endDate: "June 2023",
-    organization: "Pixpel Inc.",
-    color: "from-purple-500 to-pink-500",
-    challenges: [
-      "Integrating blockchain technology with traditional gaming mechanics",
-      "Ensuring secure cryptocurrency transactions",
-      "Creating an intuitive UX for both crypto and non-crypto users",
-      "Implementing scalable NFT marketplace functionality",
-    ],
-    features: [
-      "Multi-game platform with unified cryptocurrency rewards",
-      "NFT marketplace for in-game assets",
-      "Secure wallet integration",
-      "Real-time leaderboards and tournaments",
-      "Cross-platform compatibility",
-    ],
-  },
-  {
-    id: "summare-ai",
-    banner: Summare_AI,
-    title: "Summare AI - Article Summarizer",
-    type: "web",
-    techStack: ["Next.js", "React", "Next UI", "OpenAI API", "Tailwind CSS"],
-    description:
-      "SummareAI is an AI-powered web article summarizer that I had the opportunity to work on. The primary goal of this project was to transition the existing website from React to Next.js to enhance SEO performance.",
-    fullDescription:
-      "SummareAI transforms the way people consume online content by providing intelligent article summarization powered by advanced AI algorithms. The platform was rebuilt from the ground up using Next.js to improve SEO performance and user experience. Users can input any article URL and receive concise, accurate summaries that capture the essential points while maintaining context and readability.",
-    link: "https://summare.ai",
-    images: [Summare_AI, Summare_AI, Summare_AI, Summare_AI, Summare_AI],
-    startDate: "February 2022",
-    endDate: "August 2022",
-    organization: "Summare AI",
-    color: "from-blue-500 to-cyan-500",
-    challenges: [
-      "Migrating from React to Next.js while maintaining functionality",
-      "Implementing AI-powered summarization algorithms",
-      "Optimizing for SEO and performance",
-      "Creating an intuitive interface for content consumption",
-    ],
-    features: [
-      "AI-powered article summarization",
-      "URL-based content extraction",
-      "Multiple summary length options",
-      "SEO-optimized architecture",
-      "Responsive design for all devices",
-    ],
-  },
   {
     id: "sf-business",
     banner: SF_Business,
@@ -108,15 +62,15 @@ const projects = [
       "Tailwind CSS",
     ],
     description:
-      "SF Business Solutions is a website built with Next.js using App Router and Shadcn UI library for a business. The frontend is currently deployed on Vercel for development purposes.",
+      "A website for a consultancy offering taxation, finance, and accounting services, built with Next.js 14 (App Router) and Shadcn UI.",
     fullDescription:
       "SF Business Solutions represents a modern approach to business website development, utilizing the latest Next.js App Router architecture for optimal performance and user experience. The project showcases advanced component design using Shadcn UI library, creating a professional and engaging online presence for business services.",
     link: "https://sfbusinesssolutions.com",
     images: [SF_Business, SF_Business, SF_Business, SF_Business, SF_Business],
-    startDate: "March 2023",
-    endDate: "Ongoing",
+    startDate: "February 2024",
+    endDate: "June 2024",
     organization: "SF Business Solutions",
-    color: "from-green-500 to-emerald-500",
+    color: "from-blue-500 to-blue-600",
     challenges: [
       "Implementing Next.js App Router architecture",
       "Creating responsive business-focused design",
@@ -136,29 +90,26 @@ const projects = [
     banner: Nosh_NFT,
     title: "Nosh NFT Marketplace",
     type: "web",
-    techStack: ["React", "Next.js", "Blockchain", "NFT", "Solidity", "Web3.js"],
+    techStack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Solidity", "AWS EC2", "AWS RDS"],
     description:
-      "NoshNFT is a cutting-edge NFT marketplace built with a modern tech stack to provide a seamless experience for buying and selling NFTs. The platform is designed with a focus on performance, scalability, and security.",
+      "An NFT marketplace for buying and selling NFTs, with a Next.js front end, a Node.js and Express back end, a PostgreSQL database, and a Solidity smart contract. Hosted on AWS EC2 and RDS.",
     fullDescription:
-      "NoshNFT revolutionizes the digital asset marketplace by providing a comprehensive platform for NFT trading. Built with cutting-edge technology, the platform ensures secure transactions, efficient smart contract interactions, and an intuitive user experience that appeals to both seasoned collectors and newcomers to the NFT space.",
-    link: "https://noshnft.com",
-    images: [Nosh_NFT, Nosh_NFT, Nosh_NFT, Nosh_NFT, Nosh_NFT],
-    startDate: "May 2021",
-    endDate: "December 2021",
-    organization: "Nosh Ltd.",
-    color: "from-orange-500 to-red-500",
+      "An NFT marketplace for buying and selling NFTs, with a Next.js front end, a Node.js and Express back end, a PostgreSQL database, and a Solidity smart contract. Hosted on AWS EC2 and RDS.",
+    link: "https://noshnft.vercel.app",
+    images: [Nosh_NFT],
+    startDate: "August 2023",
+    endDate: "October 2023",
+    organization: "Cubicus.io",
+    color: "from-blue-500 to-blue-600",
     challenges: [
-      "Implementing secure blockchain transactions",
-      "Creating efficient smart contract architecture",
-      "Designing intuitive NFT browsing experience",
-      "Ensuring scalability for high-volume trading",
+      "Writing the smart contract for buying and selling NFTs in Solidity",
+      "Deploying the back end on AWS EC2 with a managed RDS database",
     ],
     features: [
-      "Comprehensive NFT marketplace",
-      "Secure smart contract integration",
-      "Advanced search and filtering",
-      "Real-time price tracking",
-      "Multi-wallet support",
+      "NFT buying and selling",
+      "Next.js App Router front end",
+      "Node.js and Express back end",
+      "PostgreSQL database on AWS RDS",
     ],
   },
   {
@@ -176,7 +127,7 @@ const projects = [
     startDate: "July 2021",
     endDate: "February 2022",
     organization: "ScriptMatix Inc.",
-    color: "from-yellow-500 to-orange-500",
+    color: "from-blue-500 to-blue-600",
     challenges: [
       "Handling large video file NFTs",
       "Implementing IPFS for decentralized storage",
@@ -194,38 +145,27 @@ const projects = [
   {
     id: "tech-n-tech",
     banner: TechNTech,
-    title: "TechNTech - Laptop E-commerce",
+    title: "TechNTech - Laptop Store",
     type: "web",
-    techStack: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "E-commerce",
-      "Stripe",
-      "PostgreSQL",
-    ],
+    techStack: ["HTML5", "CSS3", "Flexbox", "Netlify"],
     description:
-      "Techntech is a premier e-commerce platform dedicated to the buying and selling of laptops. The platform offers a vast selection of the latest laptops from top brands, catering to both individual consumers and businesses.",
+      "The front end of an online store for laptops and computer accessories, built with HTML5 and CSS3, using Flexbox layouts and hover animations.",
     fullDescription:
-      "TechNTech revolutionizes the laptop shopping experience by providing a comprehensive e-commerce platform that caters to both individual consumers and businesses. The platform features advanced search capabilities, detailed product comparisons, and secure payment processing to ensure a seamless shopping experience.",
+      "The front end of an online store for laptops and computer accessories, built with HTML5 and CSS3, using Flexbox layouts and hover animations. This is a front-end project only, with no back end.",
     link: "https://techntech.netlify.app",
-    images: [TechNTech, TechNTech, TechNTech, TechNTech, TechNTech],
-    startDate: "April 2022",
-    endDate: "October 2022",
-    organization: "TechNTech Co.",
-    color: "from-indigo-500 to-purple-500",
+    images: [TechNTech],
+    startDate: "December 2022",
+    endDate: "September 2023",
+    organization: "Personal Project",
+    color: "from-blue-500 to-blue-600",
     challenges: [
-      "Implementing advanced product filtering",
-      "Creating detailed product comparison tools",
-      "Integrating secure payment processing",
-      "Ensuring mobile-responsive design",
+      "Building page layouts with CSS Flexbox",
+      "Making the interface interactive with CSS alone",
     ],
     features: [
-      "Advanced laptop search and filtering",
-      "Detailed product comparisons",
-      "Secure payment integration",
-      "Business bulk ordering system",
-      "Real-time inventory management",
+      "Home, About, Contact, and Products pages",
+      "Top-selling brands section",
+      "CSS hover animations",
     ],
   },
   {
@@ -243,7 +183,7 @@ const projects = [
     startDate: "January 2024",
     endDate: "June 2024",
     organization: "Pixpel Inc.",
-    color: "from-purple-500 to-pink-500",
+    color: "from-blue-500 to-blue-600",
     challenges: [
       "Implementing blockchain functionality on mobile",
       "Ensuring cross-platform compatibility",
@@ -279,7 +219,7 @@ const projects = [
     startDate: "February 2023",
     endDate: "August 2023",
     organization: "ADHD Coach Inc.",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-blue-500 to-blue-600",
     challenges: [
       "Creating accessible and inclusive UX design",
       "Implementing evidence-based therapeutic features",
@@ -294,16 +234,235 @@ const projects = [
       "Therapeutic exercise integration",
     ],
   },
+  {
+    id: "carvaan-landing",
+    banner: CarvaanLandingHome,
+    title: "Carvaan",
+    type: "web",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Resend",
+      "Vercel",
+    ],
+    description:
+      "The landing page for Carvaan, a student carpooling app. Presents the app's features and screenshots, answers common questions, and collects waitlist sign-ups.",
+    fullDescription:
+      "The landing page for Carvaan, a student carpooling app. Presents the app's features and screenshots, answers common questions, and collects waitlist sign-ups.",
+    link: "https://carvaan-three.vercel.app",
+    images: [
+      CarvaanLandingHome,
+      CarvaanLandingFeatures,
+      CarvaanLandingGroupChat,
+      CarvaanLandingHowItWorks,
+    ],
+    startDate: "April 2026",
+    endDate: "May 2026",
+    organization: "Bahria University",
+    color: "from-blue-500 to-blue-600",
+    challenges: [
+      "Explaining a multi-part app on a single page",
+      "Keeping the page readable alongside scroll animations",
+    ],
+    features: [
+      "Feature sections with real app screenshots",
+      "Four-step guide to how the app works",
+      "Waitlist sign-up",
+      "FAQ section",
+    ],
+  },
+  {
+    id: "carvaan-admin",
+    banner: CarvaanAdminDashboard,
+    title: "Carvaan Admin",
+    type: "web",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Table",
+      "Recharts",
+      "Supabase",
+    ],
+    description:
+      "The admin panel for Carvaan, a student carpooling app. Admins review driver and student verifications, manage users, vehicles, and rides, and track platform activity.",
+    fullDescription:
+      "The admin panel for Carvaan, a student carpooling app. Admins review driver and student verifications, manage users, vehicles, and rides, and track platform activity. The screenshots below use sample data.",
+    link: "https://carvaan-admin.vercel.app",
+    images: [
+      CarvaanAdminDashboard,
+      CarvaanAdminAnalytics,
+      CarvaanAdminUsers,
+      CarvaanAdminRides,
+      CarvaanAdminDriverApprovals,
+    ],
+    startDate: "September 2025",
+    endDate: "May 2026",
+    organization: "Bahria University (Final Year Project)",
+    color: "from-blue-500 to-blue-600",
+    challenges: [
+      "Bringing driver, vehicle, and student reviews into clear approval queues",
+      "Showing live platform activity alongside historical charts",
+    ],
+    features: [
+      "Dashboard with ride and user analytics",
+      "Driver, vehicle, and student verification queues",
+      "User management",
+      "Ride and schedule monitoring",
+      "Announcements",
+      "Support requests and app reviews",
+    ],
+  },
+  {
+    id: "carvaan",
+    banner: CarvaanSmartMatching,
+    title: "Carvaan",
+    type: "mobile",
+    techStack: [
+      "React Native",
+      "Expo",
+      "Express.js",
+      "Supabase",
+      "FastAPI",
+      "Scikit-Learn",
+      "EasyOCR",
+      "Docker",
+    ],
+    description:
+      "A smart carpooling platform for university students, built as a final year project. Matches riders with DBSCAN clustering, with student verification, live GPS tracking, group chat, and automatic fare splitting.",
+    fullDescription:
+      "A smart carpooling platform for university students, built as a final year project. Matches riders with DBSCAN clustering, with student verification, live GPS tracking, group chat, and automatic fare splitting. Built with Junaid Arif Farooqui at Bahria University.",
+    link: "https://carvaan-three.vercel.app",
+    images: [
+      CarvaanSmartMatching,
+      CarvaanLiveTracking,
+      CarvaanSchedule,
+      CarvaanDriveAndEarn,
+      CarvaanGroupChat,
+      CarvaanTrustedCommunity,
+    ],
+    startDate: "September 2025",
+    endDate: "May 2026",
+    organization: "Bahria University (Final Year Project)",
+    color: "from-blue-500 to-blue-600",
+    challenges: [
+      "Grouping riders by route, timing, and preferences with DBSCAN clustering",
+      "Verifying students from their university ID cards with OCR",
+      "Keeping live ride locations in sync between drivers and passengers",
+    ],
+    features: [
+      "Ride matching by route, schedule, and preferences",
+      "Student verification",
+      "Live GPS tracking",
+      "Group chat for every ride",
+      "Recurring ride schedules",
+      "Automatic fare splitting",
+    ],
+  },
+  {
+    id: "beam-fitness",
+    banner: BeamPlanYourWeek,
+    title: "Beam Fitness",
+    type: "mobile",
+    techStack: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+    ],
+    description:
+      "A fitness platform where instructors build personalized workout classes from an exercise library, with premium content through subscriptions. Published on both Google Play and the Apple App Store.",
+    fullDescription:
+      "A fitness platform where instructors build personalized workout classes from an exercise library, with premium content through subscriptions. Published on both Google Play and the Apple App Store.",
+    link: "https://play.google.com/store/apps/details?id=com.beamfitness.app",
+    images: [
+      BeamPlanYourWeek,
+      BeamStartClass,
+      BeamClassLibrary,
+      BeamExerciseLibrary,
+      BeamOnboarding,
+    ],
+    startDate: "November 2024",
+    endDate: "Present",
+    organization: "Zenithflow Tech",
+    color: "from-blue-500 to-blue-600",
+    challenges: [
+      "Building one codebase that works well on both iOS and Android",
+      "Caching and syncing server data with TanStack Query",
+    ],
+    features: [
+      "Class creation and customization",
+      "Searchable exercise library",
+      "Ready-made class templates",
+      "Class scheduling",
+      "Subscriptions with a free trial",
+      "Profile management",
+    ],
+  },
+  {
+    id: "muzzgen",
+    banner: MuzzGenFeed,
+    title: "MuzzGen",
+    type: "mobile",
+    techStack: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "EAS",
+      "Unistyles",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+    ],
+    description:
+      "A faith-centered social networking app for Muslim youth, with an AI-powered Islamic assistant, location-based prayer reminders, a Hijri calendar, and real-time notifications.",
+    fullDescription:
+      "A faith-centered social networking app for Muslim youth, with an AI-powered Islamic assistant, location-based prayer reminders, a Hijri calendar, and real-time notifications.",
+    link: "https://play.google.com/store/apps/details?id=com.MuzzGen&hl=en",
+    images: [
+      MuzzGenFeed,
+      MuzzGenDashboard,
+      MuzzGenHijriCalendar,
+      MuzzGenMyPosts,
+      MuzzGenLogin,
+    ],
+    startDate: "January 2025",
+    endDate: "March 2025",
+    organization: "Zenithflow Tech",
+    color: "from-blue-500 to-blue-600",
+    challenges: [
+      "Building a maintainable design system with React Native Unistyles",
+      "Handling API requests through a custom Axios client with interceptors",
+    ],
+    features: [
+      "Photo, video, and text posts",
+      "AI-powered Islamic assistant",
+      "Salah tracking and prayer reminders",
+      "Hijri calendar with events",
+      "Personalized content feed",
+      "Real-time notifications",
+    ],
+  },
 ];
 
 const Project = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const projectId = pathname.split("/").pop();
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const projectData = projects.find((project) => project.id === projectId);
+
+  // Older entries repeat the banner, so only distinct images count as a gallery.
+  const gallery = projectData ? Array.from(new Set(projectData.images)) : [];
+  const linkLabel = projectData?.link.includes("github.com")
+    ? "View Code"
+    : projectData?.link.includes("play.google.com")
+    ? "View on Google Play"
+    : "Visit Site";
 
   useEffect(() => {
     if (!projectData) return;
@@ -397,7 +556,7 @@ const Project = () => {
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 px-8 lg:px-24 py-20">
+        <div className="relative z-10 px-8 lg:px-24 pb-20 pt-32">
           {/* Back Button */}
           <motion.div
             className="hero-content mb-8"
@@ -475,17 +634,21 @@ const Project = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
+                {projectData.link && (
                 <Link
                   href={projectData.link}
                   target="_blank"
                   className={`inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r ${projectData.color} text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300`}
                 >
                   <ExternalLink className="size-4" />
-                  {projectData.type === "mobile" ? "View Code" : "Visit Site"}
+                  {linkLabel}
                 </Link>
-                <button className="px-6 py-3 border border-gray-600 text-gray-300 font-medium rounded-lg hover:border-gray-500 hover:text-white transition-all duration-300">
-                  View Images
-                </button>
+                )}
+                {gallery.length > 1 && (
+                  <a href="#screenshots" className="px-6 py-3 border border-gray-600 text-gray-300 font-medium rounded-lg hover:border-gray-500 hover:text-white transition-all duration-300">
+                    View Images
+                  </a>
+                )}
               </motion.div>
             </div>
 
@@ -496,11 +659,7 @@ const Project = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <div className="relative group">
-                <div
-                  className={`absolute inset-0 bg-gradient-to-r ${projectData.color} opacity-20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-300`}
-                />
-                <div className="relative bg-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800 group-hover:border-gray-700 transition-all duration-300">
+              <div className="relative group">                <div className="relative bg-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800 group-hover:border-gray-700 transition-all duration-300">
                   <Image
                     src={projectData.banner}
                     alt={projectData.title}
@@ -508,7 +667,7 @@ const Project = () => {
                     height={projectData.type === "mobile" ? 600 : 400}
                     className={`w-full rounded-xl ${
                       projectData.type === "mobile"
-                        ? "aspect-[3/4] object-cover"
+                        ? "aspect-[3/4] object-cover object-top"
                         : "aspect-video object-cover"
                     }`}
                   />
@@ -518,6 +677,38 @@ const Project = () => {
           </div>
         </div>
       </div>
+
+      {/* Screenshots Section */}
+      {gallery.length > 1 && (
+        <div id="screenshots" className="scroll-mt-24 px-8 lg:px-24 py-16">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">Screenshots</h2>
+            </div>
+            <div
+              className={
+                projectData.type === "mobile"
+                  ? "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto"
+                  : "grid md:grid-cols-2 gap-6"
+              }
+            >
+              {gallery.map((image, index) => (
+                <Image
+                  key={image.src}
+                  src={image}
+                  alt={`${projectData.title} screenshot ${index + 1}`}
+                  sizes={
+                    projectData.type === "mobile"
+                      ? "(min-width: 768px) 280px, 50vw"
+                      : "(min-width: 768px) 560px, 100vw"
+                  }
+                  className="h-auto w-full rounded-xl border border-gray-800"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Tech Stack Section */}
       <div className="tech-section px-8 lg:px-24 py-16">
@@ -631,7 +822,7 @@ const Project = () => {
               >
                 <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-6 group-hover:border-gray-700 transition-all duration-300">
                   <div className="flex items-start gap-3">
-                    <Lightbulb className="size-5 text-yellow-400 mt-1 flex-shrink-0" />
+                    <Lightbulb className="size-5 text-blue-400 mt-1 flex-shrink-0" />
                     <p className="text-gray-300 group-hover:text-white transition-colors">
                       {challenge}
                     </p>
@@ -658,20 +849,21 @@ const Project = () => {
               </span>
             </h2>
             <p className="text-gray-400 mb-8">
-              Feel free to explore the live version or reach out for more
-              details about the development process.
+              {projectData.link
+                ? "Feel free to explore the live version or reach out for more details about the development process."
+                : "Feel free to reach out for more details about the development process."}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              {projectData.link && (
               <Link
                 href={projectData.link}
                 target="_blank"
                 className={`inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r ${projectData.color} text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300`}
               >
                 <ExternalLink className="size-5" />
-                {projectData.type === "mobile"
-                  ? "View Source Code"
-                  : "Visit Live Site"}
+                {linkLabel}
               </Link>
+              )}
               <Link
                 href="/"
                 className="inline-flex items-center gap-2 px-8 py-4 border border-gray-600 text-gray-300 font-medium rounded-lg hover:border-gray-500 hover:text-white transition-all duration-300"
@@ -684,13 +876,6 @@ const Project = () => {
         </div>
       </div>
 
-      {/* Decorative elements */}
-      <div
-        className={`absolute top-20 right-20 w-64 h-64 bg-gradient-to-r ${projectData.color} opacity-5 rounded-full blur-3xl animate-pulse`}
-      />
-      <div
-        className={`absolute bottom-20 left-20 w-48 h-48 bg-gradient-to-r ${projectData.color} opacity-5 rounded-full blur-3xl animate-pulse delay-1000`}
-      />
     </div>
   );
 };

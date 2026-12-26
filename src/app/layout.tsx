@@ -4,7 +4,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import CustomCursor from "@/components/CustomCursor";
 import { SITE_URL } from "@/lib/projects-meta";
 
 const bricolage = Bricolage_Grotesque({
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Mohammad Kaif Qureshi",
   },
   description:
-    "Portfolio of Mohammad Kaif Qureshi, a Full Stack Developer building web and mobile apps with React, Next.js, React Native, Node.js, and Web3 technologies.",
+    "Portfolio of Mohammad Kaif Qureshi, a Full Stack Developer building reliable and scalable web and mobile apps with the MERN stack, Next.js, and React Native.",
   keywords: [
     "Mohammad Kaif Qureshi",
     "Kaif Qureshi",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     "React Developer",
     "Next.js Developer",
     "React Native Developer",
-    "Web3 Developer",
+    "MERN Stack Developer",
     "Portfolio",
   ],
   authors: [{ name: "Mohammad Kaif Qureshi", url: SITE_URL }],
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "Mohammad Kaif Qureshi",
     title: "Mohammad Kaif Qureshi | Full Stack Developer",
     description:
-      "Portfolio of Mohammad Kaif Qureshi, a Full Stack Developer building web and mobile apps with React, Next.js, React Native, Node.js, and Web3 technologies.",
+      "Portfolio of Mohammad Kaif Qureshi, a Full Stack Developer building reliable and scalable web and mobile apps with the MERN stack, Next.js, and React Native.",
     images: [
       {
         url: "/my-image.png",
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohammad Kaif Qureshi | Full Stack Developer",
     description:
-      "Portfolio of Mohammad Kaif Qureshi, a Full Stack Developer building web and mobile apps with React, Next.js, React Native, Node.js, and Web3 technologies.",
+      "Portfolio of Mohammad Kaif Qureshi, a Full Stack Developer building reliable and scalable web and mobile apps with the MERN stack, Next.js, and React Native.",
     images: ["/my-image.png"],
   },
   robots: {
@@ -100,8 +99,6 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
-        <CustomCursor />
-        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );

@@ -9,44 +9,54 @@ const experiences = [
     title: "Zenithflow Tech",
     date: "February 2026 — Present",
     position: "Full Stack Developer",
-    color: "from-purple-500 to-pink-500",
-    dot: "bg-purple-400",
+    color: "from-blue-500 to-blue-600",
+    dot: "bg-blue-400",
     points: [
-      "Developing and maintaining full-stack web applications using Next.js ensuring scalable and performant solutions.",
-      "Building RESTful APIs and integrating third-party services to support business logic and streamline internal workflows.",
+      "Develop and maintain 5+ scalable, performant full-stack web applications with Next.js.",
+      "Build RESTful APIs and integrate third-party services, cutting manual effort by ~30%.",
+    ],
+  },
+  {
+    title: "10Pearls Pakistan",
+    date: "July 2026 — September 2026",
+    position: "MERN Stack Intern",
+    color: "from-blue-500 to-blue-600",
+    dot: "bg-blue-400",
+    points: [
+      "Completed the 10Pearls Shine internship program in MERN, working with React.js, Node.js, Jest, and SonarQube.",
     ],
   },
   {
     title: "Bonded",
     date: "September 2025 — February 2026",
     position: "Next.js Developer",
-    color: "from-blue-500 to-cyan-500",
-    dot: "bg-cyan-400",
+    color: "from-blue-500 to-blue-600",
+    dot: "bg-blue-400",
     points: [
-      "Created Claude code plugins and integrated them with a Next.js dashboard.",
-      "Worked on Mastra AI workflows to develop a website-building automation platform using Next.js and Mastra AI.",
+      "Reduced website-building time by ~60% by automating site generation with AI-driven Mastra workflows.",
+      "Built 5+ Claude Code plugins and 15+ dashboard components, cutting plugin configuration time by ~40%.",
     ],
   },
   {
     title: "Zenithflow Tech",
     date: "July 2024 — May 2025",
     position: "React Native Developer",
-    color: "from-emerald-500 to-teal-500",
-    dot: "bg-emerald-400",
+    color: "from-blue-500 to-blue-600",
+    dot: "bg-blue-400",
     points: [
-      "Developed and maintained cross-platform mobile applications using React Native / Expo, delivering seamless user experiences on iOS and Android.",
-      "Leveraged EAS Build/Submit for streamlined CI/CD, deploying apps to Google Play Store and Apple App Store.",
+      "Built and maintained 3+ cross-platform mobile apps for iOS and Android with React Native and Expo.",
+      "Engineered EAS Build/Submit CI/CD pipelines, cutting App Store and Google Play release turnaround by ~50%.",
     ],
   },
   {
     title: "Cubicus.io",
     date: "July 2023 — July 2024",
     position: "Full Stack Developer",
-    color: "from-indigo-500 to-purple-500",
-    dot: "bg-indigo-400",
+    color: "from-blue-500 to-blue-600",
+    dot: "bg-blue-400",
     points: [
-      "Built a Next.js dashboard with secure backend API integration, implementing SSR for real-time financial data visualization.",
-      "Implemented API rate limiting, JWT authentication, and automated CI/CD pipelines, reducing deployment time by 70%.",
+      "Built a real-time financial data dashboard with Next.js and SSR, cutting load times by ~40%.",
+      "Configured API rate limiting, JWT authentication, and CI/CD pipelines, reducing deployment time by 70%.",
     ],
   },
 ];
@@ -57,16 +67,13 @@ const ExperienceHome = () => {
       <div className="bg-grid pointer-events-none absolute inset-0" />
 
       <SectionHeading
-        index="03"
-        kicker="Where I've worked"
         title="My"
         accent="Experience"
       />
 
       <div className="relative mx-auto max-w-5xl">
-        {/* glowing spine */}
         <motion.div
-          className="absolute bottom-0 left-4 top-0 w-px bg-gradient-to-b from-transparent via-violet-500/50 to-transparent lg:left-1/2"
+          className="absolute bottom-0 left-4 top-0 w-px bg-gradient-to-b from-transparent via-blue-500/50 to-transparent lg:left-1/2"
           initial={{ scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -97,12 +104,6 @@ const ExperienceHome = () => {
                     : "lg:left-0"
                 )}
               >
-                <span
-                  className={cn(
-                    "absolute inset-0 animate-ping rounded-full opacity-40",
-                    experience.dot
-                  )}
-                />
               </span>
 
               <motion.div
@@ -110,12 +111,8 @@ const ExperienceHome = () => {
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3 }}
               >
-                <div
-                  className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${experience.color} opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-15`}
-                />
-
                 <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-7 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
-                  <p className="mb-3 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs tracking-wider text-cyan-300/90">
+                  <p className="mb-3 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs tracking-wider text-cyan-300/90">
                     {experience.date}
                   </p>
 
@@ -123,7 +120,7 @@ const ExperienceHome = () => {
                     {experience.title}
                   </h2>
                   <h3
-                    className={`mt-1 bg-gradient-to-r ${experience.color} bg-clip-text font-medium text-transparent`}
+                    className={`mt-1 font-medium text-blue-400`}
                   >
                     {experience.position}
                   </h3>
@@ -150,9 +147,6 @@ const ExperienceHome = () => {
         })}
       </div>
 
-      {/* decorative glows */}
-      <div className="pointer-events-none absolute right-20 top-20 h-64 w-64 animate-pulse rounded-full bg-purple-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-20 left-20 h-48 w-48 animate-pulse rounded-full bg-cyan-500/10 blur-3xl delay-1000" />
     </div>
   );
 };

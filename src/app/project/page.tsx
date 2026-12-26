@@ -2,20 +2,18 @@
 import Image from "next/image";
 import React from "react";
 import Slider from "react-slick";
-import One from "@/../public/thumbnails/arbitrage.png";
-import Two from "@/../public/thumbnails/nosh-nft.png";
-import Three from "@/../public/thumbnails/summare-ai.png";
+import Launchieve from "@/../public/thumbnails/launchieve.jpg";
 
 const ProjectTest = () => {
   const projectData = {
-    title: "Awesome Project",
-    techStack: ["React", "Next.js", "TypeScript", "Node.js"],
+    title: "Launchieve",
+    techStack: ["Next.js", "Tailwind CSS", "Framer Motion", "Calendly"],
     description:
-      "This is an awesome project that showcases my skills in building full-stack applications.",
-    startDate: "January 2023",
-    endDate: "June 2023",
-    organization: "Tech Company",
-    images: [One, Two, Three],
+      "A platform that helps founders turn AI-generated ideas and prototypes into production-ready products, through product audits, technical assessments, and development services.",
+    startDate: "April 2026",
+    endDate: "May 2026",
+    organization: "Zenithflow Tech",
+    images: [Launchieve],
   };
 
   const settings = {

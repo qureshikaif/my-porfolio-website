@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import {
   motion,
   useScroll,
@@ -7,14 +7,8 @@ import {
   useSpring,
   MotionValue,
 } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import { Sparkles, Code, Terminal, Heart } from "lucide-react";
-import HeroCodeEditor from "@/components/HeroCodeEditor";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const HeroParallax = ({
   products,
@@ -62,51 +56,11 @@ export const HeroParallax = ({
     springConfig
   );
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate floating icons
-      gsap.to(".floating-icon", {
-        y: -20,
-        duration: 2,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1,
-        stagger: 0.3,
-      });
-
-      // Animate sparkles
-      gsap.to(".sparkle", {
-        rotation: 360,
-        duration: 4,
-        ease: "none",
-        repeat: -1,
-      });
-
-      // Text reveals are handled by framer-motion on each .hero-text element
-    }, ref);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <div
       ref={ref}
       className="bg-[#0e191e] overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
     >
-      {/* Floating Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-20 w-2 h-2 bg-purple-500 rounded-full opacity-60 sparkle" />
-        <div className="absolute top-40 right-32 w-1 h-1 bg-cyan-400 rounded-full opacity-80 sparkle" />
-        <div className="absolute top-60 left-1/3 w-3 h-3 bg-pink-500 rounded-full opacity-40 sparkle" />
-        <div className="absolute bottom-40 right-20 w-2 h-2 bg-yellow-400 rounded-full opacity-70 sparkle" />
-        <div className="absolute bottom-60 left-20 w-1 h-1 bg-green-400 rounded-full opacity-60 sparkle" />
-      </div>
-
-      {/* Gradient Overlays */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute top-20 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-      <div className="absolute bottom-20 left-1/4 w-64 h-64 bg-pink-500/10 rounded-full blur-3xl animate-pulse delay-2000" />
-
       <Header />
       <motion.div
         style={{
@@ -158,16 +112,6 @@ export const Header = () => {
       ref={headerRef}
       className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 pt-32 pb-12 text-white"
     >
-      {/* Floating Icons */}
-      <div className="absolute inset-0 pointer-events-none">
-        <Code className="floating-icon absolute top-10 right-20 size-8 text-purple-400 opacity-60" />
-        <Terminal className="floating-icon absolute top-32 left-10 size-6 text-yellow-500 opacity-70" />
-        <Heart className="floating-icon absolute bottom-20 right-32 size-7 text-pink-500 opacity-60" />
-        <Sparkles className="floating-icon absolute bottom-40 left-20 size-8 text-cyan-400 opacity-70" />
-      </div>
-
-      {/* Interactive code editor */}
-      <HeroCodeEditor />
 
       <motion.div
         initial={{ opacity: 0 }}
@@ -175,46 +119,20 @@ export const Header = () => {
         transition={{ duration: 1 }}
         className="relative z-10 lg:pr-[24rem]"
       >
-        {/* availability eyebrow */}
-        <motion.div
-          className="hero-text mb-6 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-sm"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
-          </span>
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-gray-300">
-            Full-Stack Developer · Available for work
-          </span>
-        </motion.div>
-
         <motion.h1
           className="hero-text font-display text-4xl md:text-7xl font-extrabold leading-[1.02] relative mb-6"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <span className="inline-block">
-            Turning{" "}
-            <motion.span
-              className="text-white inline-block"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.2 }}
-            >
-              ideas
-            </motion.span>{" "}
-            into
-          </span>
+          <span className="inline-block">Building reliable</span>
           <br />
           <motion.span
             className="text-gradient inline-block pb-2"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
           >
-            beautiful realities
+            web and mobile apps
           </motion.span>
         </motion.h1>
 
@@ -225,16 +143,16 @@ export const Header = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <p className="text-base text-gray-300 leading-relaxed">
-            Transforming ideas into beautiful digital realities. As a{" "}
+            With 3+ years of professional experience as a{" "}
             <motion.span
               className="text-gray-200 font-semibold"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >
-              software developer
+              full stack developer
             </motion.span>
-            , I specialize in crafting elegant solutions that bring concepts to
-            life.
+            , I build reliable and scalable web and mobile apps with the MERN
+            stack, Next.js, and React Native.
           </p>
 
           <p className="text-base text-gray-300 leading-relaxed">
@@ -254,19 +172,9 @@ export const Header = () => {
             >
               robust backend systems
             </motion.span>
-            , I thrive on turning visions into tangible, functional creations.
+            , I ship features end-to-end, including production apps on the App Store and Google Play.
           </p>
 
-          <motion.p
-            className="text-base text-gray-400 leading-relaxed"
-            whileInView={{ opacity: [0.7, 1, 0.7] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            Explore my work and witness the fusion of{" "}
-            <span className="text-yellow-400 font-semibold">creativity</span>{" "}
-            and <span className="text-green-400 font-semibold">technology</span>{" "}
-            in every project ✨
-          </motion.p>
         </motion.div>
 
         {/* Call to Action */}
@@ -289,17 +197,12 @@ export const Header = () => {
                 });
               }
             }}
-            className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 cursor-pointer relative z-20"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0 20px 25px -5px rgba(147, 51, 234, 0.4)",
-            }}
+            className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 cursor-pointer relative z-20"
+            whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
           >
             <span className="relative z-10">View My Projects</span>
 
-            {/* Hover glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300 -z-10" />
           </motion.button>
 
           <motion.button
@@ -321,8 +224,6 @@ export const Header = () => {
           >
             <span className="relative z-10">Get In Touch</span>
 
-            {/* Hover glow effect */}
-            <div className="absolute inset-0 border border-gray-500 rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300 -z-10" />
           </motion.button>
         </motion.div>
 
@@ -337,12 +238,12 @@ export const Header = () => {
       >
         <div className="flex h-9 w-5 items-start justify-center rounded-full border border-gray-600 p-1">
           <motion.div
-            className="h-2 w-1 rounded-full bg-cyan-400"
+            className="h-2 w-1 rounded-full bg-blue-400"
             animate={{ y: [0, 14, 0], opacity: [1, 0.2, 1] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
-        <span className="font-mono text-xs uppercase tracking-[0.3em]">
+        <span className="text-xs uppercase tracking-[0.3em]">
           scroll to explore
         </span>
       </motion.div>
@@ -394,13 +295,13 @@ export const ProductCard = ({
           />
 
           {/* Gradient overlay on hover - subtle */}
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-900/30 via-transparent to-cyan-900/20 opacity-0 group-hover/product:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/30 via-transparent to-cyan-900/20 opacity-0 group-hover/product:opacity-100 transition-opacity duration-300" />
 
           {/* Dark overlay on hover */}
           <div className="absolute inset-0 bg-black/0 group-hover/product:bg-black/40 transition-all duration-300" />
 
           {/* Border glow effect */}
-          <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover/product:border-purple-500/50 transition-all duration-300" />
+          <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover/product:border-blue-500/50 transition-all duration-300" />
 
           {/* Title overlay */}
           <motion.div
@@ -417,7 +318,7 @@ export const ProductCard = ({
             </motion.h2>
 
             {/* Animated underline */}
-            <motion.div className="w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 group-hover/product:w-full transition-all duration-500 mt-1" />
+            <motion.div className="w-0 h-0.5 bg-gradient-to-r from-blue-500 to-blue-600 group-hover/product:w-full transition-all duration-500 mt-1" />
           </motion.div>
         </div>
       </Link>
