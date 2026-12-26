@@ -44,16 +44,6 @@ const contactMethods = [
     bgColor: "bg-blue-500/20",
     description: "Direct communication & collaboration",
   },
-  {
-    name: "Portfolio",
-    handle: "My Work",
-    url: "https://kaifqureshi.vercel.app",
-    icon: ExternalLink,
-    color: "from-blue-500 to-blue-600",
-    hoverColor: "from-blue-500 to-blue-600",
-    bgColor: "bg-blue-500/20",
-    description: "Showcase of my projects & skills",
-  },
 ];
 
 const ContactHome = () => {
@@ -67,7 +57,7 @@ const ContactHome = () => {
   return (
     <div
       data-section="contact"
-      className="bg-gradient-to-b from-[#0a1114] via-[#0e191e] to-[#0a1114] py-24 px-8 lg:px-24 text-white overflow-hidden relative"
+      className="bg-gradient-to-b from-[#0a1114] via-[#0e191e] to-[#0a1114] px-5 py-16 sm:px-8 lg:py-24 lg:px-24 text-white overflow-hidden relative"
     >
       <div className="bg-grid pointer-events-none absolute inset-0" />
 
@@ -77,7 +67,7 @@ const ContactHome = () => {
       />
 
       <Reveal>
-        <p className="text-xl text-gray-300 text-center max-w-4xl mx-auto mb-16 leading-relaxed">
+        <p className="text-lg text-gray-300 text-center max-w-4xl mx-auto mb-10 lg:text-xl lg:leading-relaxed lg:mb-16 leading-relaxed">
           I am open to{" "}
           <span className="text-white font-semibold">full-time roles</span> and{" "}
           <span className="text-white font-semibold">freelance work</span>.
@@ -86,7 +76,7 @@ const ContactHome = () => {
       </Reveal>
 
       {/* Contact Cards */}
-      <div className="contact-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div className="contact-grid grid grid-cols-1 lg:grid-cols-3 gap-4 mb-14 sm:gap-6 lg:mb-16">
         {contactMethods.map((method, index) => (
           <Reveal key={index} delay={index * 0.1} className="h-full">
           <motion.div
@@ -102,7 +92,7 @@ const ContactHome = () => {
 
                               <div className={`relative bg-gray-900/50 backdrop-blur-sm border ${
                   hoveredCard === index ? 'border-gray-600' : 'border-gray-800'
-                } rounded-2xl p-6 hover:border-gray-700 transition-all duration-300 h-full flex flex-col items-center text-center`}>
+                } rounded-2xl p-5 lg:p-6 hover:border-gray-700 transition-all duration-300 h-full flex flex-col items-center text-center`}>
                 <div
                   className={`w-16 h-16 rounded-full ${method.bgColor} flex items-center justify-center mb-4 ${
                     hoveredCard === index ? 'scale-110' : ''
@@ -137,14 +127,14 @@ const ContactHome = () => {
       </div>
 
       {/* Contact Details */}
-      <Reveal className="contact-details text-center max-w-4xl mx-auto mb-16">
+      <Reveal className="contact-details text-center max-w-4xl mx-auto mb-14 lg:mb-16">
         <h2 className="font-display text-3xl font-bold mb-8">
           <span className="text-white">
             Get in Touch
           </span>
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-8">
           <motion.div
             className="contact-info"
             whileHover={{ scale: 1.05 }}
@@ -192,7 +182,7 @@ const ContactHome = () => {
 
       {/* Call to Action */}
       <Reveal className="text-center">
-        <div className="bg-gradient-to-r from-blue-900/20 to-sky-900/20 backdrop-blur-sm rounded-2xl p-8 border border-gray-800 max-w-3xl mx-auto">
+        <div className="bg-gradient-to-r from-blue-900/20 to-sky-900/20 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-gray-800 max-w-3xl mx-auto">
           <h2 className="font-display text-2xl font-bold mb-4">
             <span className="text-white">
               Have a role or project in mind?
@@ -206,7 +196,7 @@ const ContactHome = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.a
               href="mailto:kaifqureshi.dev@gmail.com"
-              className="inline-flex items-center gap-3 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-500 transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center justify-center gap-3 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-500 transition-all duration-300 hover:scale-105"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -218,7 +208,7 @@ const ContactHome = () => {
               href="https://www.linkedin.com/in/mohammad-kaif-qureshi-77052a1a5/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-500 transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center justify-center gap-3 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-500 transition-all duration-300 hover:scale-105"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -229,7 +219,7 @@ const ContactHome = () => {
         </div>
       </Reveal>
 
-      <div className="relative mt-12 -mx-8 lg:-mx-24">
+      <div className="relative mt-12 -mx-5 sm:-mx-8 lg:-mx-24">
         <p className="mt-12 text-center text-xs uppercase text-gray-500">
           © {new Date().getFullYear()} Mohammad Kaif Qureshi — Karachi, PK
         </p>

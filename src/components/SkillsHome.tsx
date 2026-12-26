@@ -37,7 +37,7 @@ const Chip = ({ label }: { label: string }) => (
 
 const SkillsHome = () => {
   return (
-    <div className="relative overflow-hidden bg-[#0e191e] px-6 py-24 text-white lg:px-20">
+    <div className="relative overflow-hidden bg-[#0e191e] px-5 py-16 sm:px-8 lg:py-24 text-white lg:px-20">
       <div className="bg-grid pointer-events-none absolute inset-0" />
 
 
@@ -47,7 +47,7 @@ const SkillsHome = () => {
       />
 
       <Reveal>
-        <p className="mx-auto mb-14 max-w-3xl text-center text-lg leading-relaxed text-gray-300">
+        <p className="mx-auto mb-10 max-w-3xl lg:mb-14 text-center text-lg leading-relaxed text-gray-300">
           The languages, frameworks, and tools I use for{" "}
           <span className="font-semibold text-white">frontend</span>,{" "}
           <span className="font-semibold text-white">backend</span>, and{" "}
@@ -56,7 +56,7 @@ const SkillsHome = () => {
       </Reveal>
 
       {/* Category cards with animated bars */}
-      <div className="mx-auto mb-20 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:gap-6 lg:mb-20 md:grid-cols-2 xl:grid-cols-3">
         {skillsData.map((category, categoryIndex) => (
           <Reveal key={category.category} delay={categoryIndex * 0.08} className="h-full">
             <div className="group relative h-full">

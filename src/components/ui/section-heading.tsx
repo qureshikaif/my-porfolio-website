@@ -12,7 +12,7 @@ export const SectionHeading = ({
   className?: string;
 }) => {
   return (
-    <div className={cn("relative mb-16 text-center", className)}>
+    <div className={cn("relative mb-10 text-center lg:mb-16", className)}>
       <motion.h2
         className="font-display text-4xl font-extrabold leading-[1.05] text-white lg:text-6xl"
         initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}

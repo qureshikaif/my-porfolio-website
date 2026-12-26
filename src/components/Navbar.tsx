@@ -367,7 +367,7 @@ const Navbar = () => {
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
                           <item.icon className="w-5 h-5" />
-                          <span className="font-medium text-base">
+                          <span className="font-medium text-[1rem] leading-6">
                             {item.name}
                           </span>
                         </Link>
@@ -382,7 +382,7 @@ const Navbar = () => {
                     >
                       <div className="flex items-center space-x-3 text-white/70 py-2 mb-4">
                         <Briefcase className="w-5 h-5" />
-                        <span className="font-medium text-base">Projects</span>
+                        <span className="font-medium text-[1rem] leading-6">Projects</span>
                       </div>
                       <div className="ml-8 space-y-3">
                         {projects.map((project, index) => (

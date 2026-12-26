@@ -11,6 +11,10 @@ import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import HeroGame from "@/components/HeroGame";
 
+// Below Tailwind's `lg` the game sits above the cards, so they come into view
+// later and are smaller. Read while scrolling, so it never affects hydration.
+const isCompact = () => typeof window !== "undefined" && window.innerWidth < 1024;
+
 export const HeroParallax = ({
   products,
 }: {
@@ -33,27 +37,32 @@ export const HeroParallax = ({
   const springConfig = { stiffness: 300, damping: 30, bounce: 100 };
 
   const translateX = useSpring(
-    useTransform(scrollYProgress, [0, 1], [0, 1000]),
+    useTransform(scrollYProgress, (v) => v * (isCompact() ? 500 : 1000)),
     springConfig
   );
   const translateXReverse = useSpring(
-    useTransform(scrollYProgress, [0, 1], [0, -1000]),
+    useTransform(scrollYProgress, (v) => v * (isCompact() ? -500 : -1000)),
     springConfig
   );
+  // 0 while the cards are tilted, 1 once they have settled
+  const settle = useTransform(scrollYProgress, (v) => {
+    const progress = isCompact() ? (v - 0.25) / 0.3 : v / 0.2;
+    return Math.min(1, Math.max(0, progress));
+  });
   const rotateX = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [15, 0]),
+    useTransform(settle, [0, 1], [15, 0]),
     springConfig
   );
   const opacity = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [0.2, 1]),
+    useTransform(settle, [0, 1], [0.2, 1]),
     springConfig
   );
   const rotateZ = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [20, 0]),
+    useTransform(settle, [0, 1], [20, 0]),
     springConfig
   );
   const translateY = useSpring(
-    useTransform(scrollYProgress, [0, 0.2], [-120, 200]),
+    useTransform(settle, (v) => -120 + v * (isCompact() ? 30 : 320)),
     springConfig
   );
 
@@ -70,9 +79,9 @@ export const HeroParallax = ({
           translateY,
           opacity,
         }}
-        className="pt-20 pb-40"
+        className="pt-44 lg:pb-40 lg:pt-20"
       >
-        <motion.div className="flex flex-row-reverse space-x-reverse space-x-20 mb-20">
+        <motion.div className="flex flex-row-reverse space-x-reverse space-x-6 mb-6 lg:space-x-20 lg:space-x-reverse lg:mb-20">
           {firstRow.map((product) => (
             <ProductCard
               product={product}
@@ -82,7 +91,7 @@ export const HeroParallax = ({
             />
           ))}
         </motion.div>
-        <motion.div className="flex flex-row mb-20 space-x-20 ">
+        <motion.div className="flex flex-row mb-6 space-x-6 lg:mb-20 lg:space-x-20">
           {secondRow.map((product) => (
             <ProductCard
               product={product}
@@ -91,7 +100,7 @@ export const HeroParallax = ({
             />
           ))}
         </motion.div>
-        <motion.div className="flex flex-row-reverse space-x-reverse space-x-20">
+        <motion.div className="flex flex-row-reverse space-x-reverse space-x-6 lg:space-x-20 lg:space-x-reverse">
           {thirdRow.map((product) => (
             <ProductCard
               product={product}
@@ -111,7 +120,7 @@ export const Header = () => {
   return (
     <div
       ref={headerRef}
-      className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 pt-32 pb-12 text-white"
+      className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-5 pb-24 pt-32 sm:px-8 lg:px-4 lg:pb-12 text-white"
     >
       <HeroGame />
 
@@ -233,7 +242,7 @@ export const Header = () => {
 
       {/* scroll hint — pinned to the bottom center of the hero viewport */}
       <motion.div
-        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 text-gray-500"
+        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-gray-500"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.2 }}
@@ -277,7 +286,7 @@ export const ProductCard = ({
         scale: 1.05,
       }}
       key={product.title}
-      className="group/product h-[18.6rem] w-[35rem] relative flex-shrink-0"
+      className="group/product h-[9.6rem] w-[18rem] sm:h-[13.8rem] sm:w-[26rem] lg:h-[18.6rem] lg:w-[35rem] relative flex-shrink-0"
     >
       <Link
         href={product.link}

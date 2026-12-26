@@ -25,7 +25,7 @@ const ProjectTest = () => {
   };
 
   return (
-    <div className="bg-[#0e191e] py-10 px-8 lg:px-24 text-white">
+    <div className="bg-[#0e191e] px-5 py-10 max-lg:pt-28 sm:px-8 lg:px-24 text-white">
       <div className="mb-10">
         <Slider {...settings}>
           {projectData.images.map((image, index) => (

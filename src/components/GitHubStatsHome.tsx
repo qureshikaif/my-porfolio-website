@@ -99,7 +99,7 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
   ];
 
   return (
-    <div className="relative overflow-hidden bg-[#0a1114] px-8 py-24 text-white lg:px-24">
+    <div className="relative overflow-hidden bg-[#0a1114] px-5 py-16 sm:px-8 lg:py-24 text-white lg:px-24">
       <div className="bg-grid pointer-events-none absolute inset-0" />
 
 
@@ -109,20 +109,20 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
       />
 
       <Reveal>
-        <p className="mx-auto mb-16 max-w-3xl text-center text-xl leading-relaxed text-gray-300">
+        <p className="mx-auto mb-10 max-w-3xl text-center text-lg lg:mb-16 leading-relaxed lg:text-xl lg:leading-relaxed text-gray-300">
           My public repositories on{" "}
           <span className="font-semibold text-white">GitHub</span>.
         </p>
       </Reveal>
 
       {/* GitHub Stats */}
-      <div className="mb-20 flex flex-col items-center justify-center gap-8 sm:flex-row">
+      <div className="mb-14 flex items-center justify-center gap-4 sm:gap-8 lg:mb-20">
         {stats.map((stat, index) => (
           <Reveal key={stat.label} delay={index * 0.12}>
-            <TiltCard className="group w-56 text-center">
-              <div className="relative">                <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-8 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
+            <TiltCard className="group w-36 text-center sm:w-56">
+              <div className="relative">                <div className="relative rounded-2xl border border-gray-800 bg-gray-900/50 p-5 sm:p-8 backdrop-blur-sm transition-colors duration-300 group-hover:border-gray-600">
                   <stat.icon
-                    className={`mx-auto mb-4 h-14 w-14 ${stat.iconColor}`}
+                    className={`mx-auto mb-3 h-10 w-10 sm:mb-4 sm:h-14 sm:w-14 ${stat.iconColor}`}
                   />
                   <Counter
                     value={stat.value}
@@ -137,8 +137,8 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
       </div>
 
       {/* Featured Repositories */}
-      <Reveal className="mb-12 text-center">
-        <h2 className="font-display text-3xl font-bold text-white">
+      <Reveal className="mb-8 text-center lg:mb-12">
+        <h2 className="font-display text-2xl font-bold sm:text-3xl text-white">
           Featured Repositories
         </h2>
         <p className="mt-2 text-sm text-gray-400">
@@ -146,7 +146,7 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
         </p>
       </Reveal>
 
-      <div className="mb-20 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-14 grid grid-cols-1 gap-4 sm:gap-6 lg:mb-20 md:grid-cols-2 lg:grid-cols-3">
         {github.repos.map((repo, index) => {
           const color = CARD_COLORS[index % CARD_COLORS.length];
           return (
@@ -201,14 +201,14 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
 
       {/* Language Statistics */}
       <Reveal className="mx-auto max-w-4xl text-center">
-        <h2 className="mb-8 font-display text-3xl font-bold text-white">
+        <h2 className="mb-8 font-display text-2xl font-bold sm:text-3xl text-white">
           Language Distribution
         </h2>
 
         <div className="space-y-5">
           {github.languages.map((lang, index) => (
             <div key={lang.name} className="flex items-center gap-4">
-              <div className="w-32 text-right text-sm text-gray-300">
+              <div className="w-24 text-right sm:w-32 text-sm text-gray-300">
                 {lang.name}
               </div>
               <div className="relative flex-1">
@@ -237,12 +237,12 @@ const GitHubStatsHome = ({ data }: { data: GitHubData | null }) => {
       </Reveal>
 
       {/* Call to Action */}
-      <Reveal delay={0.1} className="relative z-10 mt-16 text-center">
+      <Reveal delay={0.1} className="relative z-10 mt-10 text-center lg:mt-16">
         <motion.a
           href="https://github.com/qureshikaif"
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 px-10 py-5 text-lg font-bold text-white shadow-2xl transition-all duration-300"
+          className="group relative inline-flex items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 text-[1rem] sm:px-10 sm:py-5 sm:text-lg font-bold text-white shadow-2xl transition-all duration-300"
           whileHover={{ scale: 1.05, y: -2 }}
           whileTap={{ scale: 0.95 }}
         >

@@ -162,18 +162,18 @@ const CertificatesHome = () => {
       : certificates.filter((cert) => cert.category === selectedCategory);
 
   return (
-    <div className="bg-[#0a1114] py-24 px-8 lg:px-24 text-white overflow-hidden relative">
+    <div className="bg-[#0a1114] px-5 py-16 sm:px-8 lg:py-24 lg:px-24 text-white overflow-hidden relative">
       <SectionHeading
         title="Certifications &"
         accent="Achievements"
       />
 
       {/* Category Filters */}
-      <Reveal className="filter-section flex flex-wrap justify-center gap-4 mb-12">
+      <Reveal className="filter-section flex flex-wrap justify-center gap-2 mb-8 sm:gap-4 lg:mb-12">
         {categories.map((category) => (
           <motion.button
             key={category.name}
-            className={`filter-button px-6 py-2.5 rounded-full border text-sm uppercase tracking-wider transition-all duration-300 ${
+            className={`filter-button px-4 py-2.5 rounded-full border text-xs sm:px-6 sm:text-sm uppercase tracking-wider transition-all duration-300 ${
               selectedCategory === category.name
                 ? `bg-gradient-to-r ${category.color} text-white border-transparent shadow-lg`
                 : "border-gray-700 text-gray-300 hover:border-cyan-400/50 hover:text-white"
@@ -188,7 +188,7 @@ const CertificatesHome = () => {
       </Reveal>
 
       {/* Certificates Grid */}
-      <div className="certificates-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="certificates-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-7xl mx-auto">
         {filteredCertificates.map((certificate, index) => (
           <Reveal key={certificate.id} delay={(index % 3) * 0.1} className="h-full">
           <motion.div
@@ -199,7 +199,7 @@ const CertificatesHome = () => {
           >
             <div className="relative h-full">
               {/* Certificate Card */}
-              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 group-hover:border-gray-600 transition-all duration-300 h-full overflow-hidden">
+              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-5 lg:p-6 group-hover:border-gray-600 transition-all duration-300 h-full overflow-hidden">
                 {/* Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">

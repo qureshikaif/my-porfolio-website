@@ -556,10 +556,10 @@ const Project = () => {
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 px-8 lg:px-24 pb-20 pt-32">
+        <div className="relative z-10 px-5 sm:px-8 lg:px-24 pb-10 lg:pb-20 pt-32">
           {/* Back Button */}
           <motion.div
-            className="hero-content mb-8"
+            className="hero-content mb-8 max-lg:![transform:none]"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -604,13 +604,13 @@ const Project = () => {
 
               {/* Project Meta */}
               <motion.div
-                className="hero-content grid grid-cols-2 gap-6"
+                className="hero-content grid sm:grid-cols-2 gap-4 sm:gap-6"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
                 <div className="flex items-center gap-3">
-                  <Calendar className="size-5 text-gray-400" />
+                  <Calendar className="size-5 max-lg:shrink-0 text-gray-400" />
                   <div>
                     <p className="text-sm text-gray-400">Duration</p>
                     <p className="font-medium">
@@ -619,7 +619,7 @@ const Project = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Building className="size-5 text-gray-400" />
+                  <Building className="size-5 max-lg:shrink-0 text-gray-400" />
                   <div>
                     <p className="text-sm text-gray-400">Organization</p>
                     <p className="font-medium">{projectData.organization}</p>
@@ -629,7 +629,7 @@ const Project = () => {
 
               {/* Action Buttons */}
               <motion.div
-                className="hero-content flex gap-4"
+                className="hero-content flex flex-wrap gap-4"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
@@ -654,12 +654,12 @@ const Project = () => {
 
             {/* Project Image */}
             <motion.div
-              className="hero-content"
+              className="hero-content max-lg:![transform:none]"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <div className="relative group">                <div className="relative bg-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800 group-hover:border-gray-700 transition-all duration-300">
+              <div className="relative group">                <div className="relative bg-gray-900/50 backdrop-blur-sm rounded-2xl p-4 sm:p-8 border border-gray-800 group-hover:border-gray-700 transition-all duration-300">
                   <Image
                     src={projectData.banner}
                     alt={projectData.title}
@@ -680,15 +680,15 @@ const Project = () => {
 
       {/* Screenshots Section */}
       {gallery.length > 1 && (
-        <div id="screenshots" className="scroll-mt-24 px-8 lg:px-24 py-16">
+        <div id="screenshots" className="scroll-mt-24 px-5 sm:px-8 lg:px-24 py-10 lg:py-16">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12">
+            <div className="text-center mb-8 lg:mb-12">
               <h2 className="text-3xl font-bold mb-4">Screenshots</h2>
             </div>
             <div
               className={
                 projectData.type === "mobile"
-                  ? "grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto"
+                  ? "grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto"
                   : "grid md:grid-cols-2 gap-6"
               }
             >
@@ -711,10 +711,10 @@ const Project = () => {
       )}
 
       {/* Tech Stack Section */}
-      <div className="tech-section px-8 lg:px-24 py-16">
+      <div className="tech-section px-5 sm:px-8 lg:px-24 py-10 lg:py-16">
         <div className="max-w-6xl mx-auto">
           <motion.div
-            className="text-center mb-12"
+            className="text-center mb-8 lg:mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -751,10 +751,10 @@ const Project = () => {
       </div>
 
       {/* Features Section */}
-      <div className="features-section px-8 lg:px-24 py-16">
+      <div className="features-section px-5 sm:px-8 lg:px-24 py-10 lg:py-16">
         <div className="max-w-6xl mx-auto">
           <motion.div
-            className="text-center mb-12"
+            className="text-center mb-8 lg:mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -768,7 +768,7 @@ const Project = () => {
             <p className="text-gray-400">What makes this project special</p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {projectData.features.map((feature, index) => (
               <motion.div
                 key={index}
@@ -793,10 +793,10 @@ const Project = () => {
       </div>
 
       {/* Challenges Section */}
-      <div className="px-8 lg:px-24 py-16">
+      <div className="px-5 sm:px-8 lg:px-24 py-10 lg:py-16">
         <div className="max-w-6xl mx-auto">
           <motion.div
-            className="text-center mb-12"
+            className="text-center mb-8 lg:mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -835,7 +835,7 @@ const Project = () => {
       </div>
 
       {/* CTA Section */}
-      <div className="px-8 lg:px-24 py-16">
+      <div className="px-5 sm:px-8 lg:px-24 py-10 lg:py-16">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -858,7 +858,7 @@ const Project = () => {
               <Link
                 href={projectData.link}
                 target="_blank"
-                className={`inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r ${projectData.color} text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300`}
+                className={`inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r ${projectData.color} text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300`}
               >
                 <ExternalLink className="size-5" />
                 {linkLabel}
@@ -866,7 +866,7 @@ const Project = () => {
               )}
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 px-8 py-4 border border-gray-600 text-gray-300 font-medium rounded-lg hover:border-gray-500 hover:text-white transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-gray-600 text-gray-300 font-medium rounded-lg hover:border-gray-500 hover:text-white transition-all duration-300"
               >
                 <ArrowLeft className="size-5" />
                 Back to Portfolio

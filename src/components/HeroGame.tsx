@@ -1,5 +1,13 @@
 "use client";
-import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
+import { cn } from "@/utils/cn";
 import { SIZE, newGame, step, turn, type Direction, type Game } from "@/lib/snake";
 
 const KEYS: Record<string, Direction> = {
@@ -13,6 +21,8 @@ const KEYS: Record<string, Direction> = {
   d: "right",
 };
 
+const SWIPE_DISTANCE = 20; // px
+
 const BEST_KEY = "snake-best";
 
 const readBest = () => {
@@ -24,16 +34,18 @@ const readBest = () => {
 };
 
 const MESSAGES: Record<Game["status"], string> = {
-  ready: "Click to play",
+  ready: "Tap to play",
   playing: "",
-  paused: "Paused. Click to continue",
-  over: "Game over. Click to play again",
+  paused: "Paused. Tap to continue",
+  over: "Game over. Tap to play again",
 };
 
-/** Snake. Keys are only captured while the board has focus and is in play. */
+/** Snake. Keys and swipes are only captured while the game is in play. */
 const HeroGame = () => {
   const [game, setGame] = useState<Game>(newGame);
   const [savedBest, setSavedBest] = useState(0);
+
+  const swipe = useRef({ x: 0, y: 0, moved: false });
 
   const { status, score, snake, food } = game;
   const best = Math.max(savedBest, score);
@@ -85,8 +97,26 @@ const HeroGame = () => {
     }
   };
 
+  const handlePointerDown = (event: PointerEvent) => {
+    swipe.current = { x: event.clientX, y: event.clientY, moved: false };
+  };
+
+  // Turns as soon as the finger has moved far enough, so one drag can steer
+  // several times.
+  const handlePointerMove = (event: PointerEvent) => {
+    if (event.pointerType === "mouse" || status !== "playing") return;
+    const x = event.clientX - swipe.current.x;
+    const y = event.clientY - swipe.current.y;
+    if (Math.max(Math.abs(x), Math.abs(y)) < SWIPE_DISTANCE) return;
+    swipe.current = { x: event.clientX, y: event.clientY, moved: true };
+    const horizontal = Math.abs(x) > Math.abs(y);
+    const direction = horizontal ? (x > 0 ? "right" : "left") : y > 0 ? "down" : "up";
+    setGame((current) => turn(current, direction));
+  };
+
   // Without a keyboard, clicking or tapping steers towards that side.
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (swipe.current.moved) return; // the end of a swipe, not a tap
     if (status !== "playing") {
       play();
       return;
@@ -103,15 +133,20 @@ const HeroGame = () => {
   };
 
   return (
-    <div className="absolute right-6 top-1/2 z-20 hidden w-80 -translate-y-1/2 select-none lg:block xl:right-12">
+    <div className="relative z-20 order-last mx-auto mt-14 w-full max-w-80 select-none lg:absolute lg:right-6 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 xl:right-12">
       <div
         role="button"
         tabIndex={0}
-        aria-label="Snake game. Press Enter to play, arrow keys to steer, Escape to pause."
+        aria-label="Snake game. Press Enter to play, arrow keys or swipes to steer, Escape to pause."
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         onBlur={pause}
-        className="relative cursor-pointer overflow-hidden rounded-2xl border border-gray-700 bg-[#0c1519] outline-none focus-visible:border-blue-400"
+        className={cn(
+          "relative cursor-pointer overflow-hidden rounded-2xl border border-gray-700 bg-[#0c1519] outline-none [-webkit-tap-highlight-color:transparent] focus-visible:border-blue-400",
+          status === "playing" && "touch-none"
+        )}
       >
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="block w-full" aria-hidden="true">
           <circle cx={food.x + 0.5} cy={food.y + 0.5} r="0.32" fill="#f8fafc" />
@@ -126,12 +161,24 @@ const HeroGame = () => {
         </svg>
         {status !== "playing" && (
           <p className="absolute inset-x-0 bottom-8 text-center text-sm font-medium text-white">
-            {MESSAGES[status]}
+            <span className="lg:hidden">{MESSAGES[status]}</span>
+            <span className="hidden lg:inline">
+              {MESSAGES[status].replace("Tap", "Click")}
+            </span>
           </p>
         )}
       </div>
       <div className="mt-4 flex justify-between px-2 text-sm text-gray-400">
-        <p>{status === "ready" ? "Steer with the arrow keys" : `Score ${score}`}</p>
+        <p>
+          {status === "ready" ? (
+            <>
+              <span className="lg:hidden">Swipe to steer</span>
+              <span className="hidden lg:inline">Steer with the arrow keys</span>
+            </>
+          ) : (
+            `Score ${score}`
+          )}
+        </p>
         {best > 0 && <p>Best {best}</p>}
       </div>
     </div>

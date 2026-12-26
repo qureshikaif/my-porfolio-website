@@ -270,7 +270,7 @@ const ProjectsHome = () => {
   return (
     <div
       data-section="projects"
-      className="bg-[#0e191e] py-24 px-8 lg:px-24 text-white overflow-hidden relative"
+      className="bg-[#0e191e] px-5 py-16 sm:px-8 lg:py-24 lg:px-24 text-white overflow-hidden relative"
     >
       <SectionHeading
         title="Featured"
@@ -280,7 +280,7 @@ const ProjectsHome = () => {
       {/* Web Apps Section */}
       <SubHeading label="Web Applications" />
 
-      <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+      <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14 lg:gap-8 lg:mb-20">
         {webprojects.map((project, index) => (
           <Reveal key={project.id} delay={(index % 3) * 0.1} className="h-full">
           <motion.div
@@ -309,7 +309,7 @@ const ProjectsHome = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
-                <div className="p-6">
+                <div className="p-5 lg:p-6">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-display text-lg font-bold group-hover:text-white transition-all duration-300">
                       {project.title}
@@ -369,7 +369,7 @@ const ProjectsHome = () => {
       {/* Mobile Apps Section */}
       <SubHeading label="Mobile Applications" />
 
-      <div className="mobile-projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="mobile-projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {mobileprojects.map((project, index) => (
           <Reveal key={project.id} delay={index * 0.1} className="h-full">
           <motion.div
@@ -398,7 +398,7 @@ const ProjectsHome = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
-                <div className="p-6">
+                <div className="p-5 lg:p-6">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-display text-lg font-bold group-hover:text-white transition-all duration-300">
                       {project.title}
